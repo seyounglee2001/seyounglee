@@ -161,6 +161,35 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .proj .meta span::after{content:"·";margin-left:6px}
 .proj .meta span:last-child::after{content:""}
 .proj .year{font:500 12px var(--font-mono);color:var(--c)}
+.proj.open-doc{cursor:pointer}
+.doc-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:inherit}
+.proj .more{margin-top:auto;font-size:14px;font-weight:600;color:var(--c)}
+.grid.single{grid-template-columns:minmax(0,1fr);max-width:960px}
+.grid.single .proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:28px;row-gap:10px;align-items:start}
+.grid.single .proj .media{grid-row:1 / -1;align-self:center}
+@media (max-width:720px){.grid.single .proj{display:flex}}
+/* project write-up popup */
+.doc{width:min(860px,calc(100vw - 32px));max-height:min(88vh,1000px);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
+.doc::backdrop{background:rgba(42,33,24,.45)}
+.doc[open]{display:flex;flex-direction:column;animation:docIn .22s ease-out}
+@keyframes docIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.doc-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 22px/1 var(--font-body);cursor:pointer;display:grid;place-items:center}
+.doc-close:hover{border-color:var(--fg)}
+.doc-scroll{overflow-y:auto;overscroll-behavior:contain}
+.doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:var(--paper);border-bottom:1px solid var(--line)}
+.doc-body{padding:28px clamp(20px,4vw,44px) 40px}
+.doc-body h2{font-size:clamp(22px,2.4vw,28px);font-weight:600;line-height:1.25;margin:0 0 6px;padding-right:8px}
+.doc-body h3{font-size:18px;font-weight:600;margin:28px 0 8px}
+.doc-body h4{font-size:15.5px;font-weight:600;margin:18px 0 6px}
+.doc-body p,.doc-body li{font-size:15.5px;line-height:1.65}
+.doc-body p{margin:0 0 10px}
+.doc-body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.doc-body a{color:var(--pink);text-underline-offset:3px}
+.doc-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);padding:1px 5px;border-radius:3px}
+.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:6px;font-size:14.5px}
+.doc-meta b{font-weight:600}
+.doc-lede{font-size:17px!important}
+body.doc-lock{overflow:hidden}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .tabs a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:500;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
@@ -260,37 +289,91 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
 
 <div class="toast" id="toast" role="status"></div>
 
+<dialog class="doc" id="doc-trend-tracker" aria-labelledby="doc-tt-title">
+  <button class="doc-close" type="button" aria-label="Close" data-close>&times;</button>
+  <div class="doc-scroll">
+    <video class="doc-video" src="assets/trend-tracker.mp4" poster="assets/trend-tracker-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of the Trend Tracker site"></video>
+    <div class="doc-body">
+      <h2 id="doc-tt-title">Trend Tracker: Search an Aesthetic, See Its Trends</h2>
+      <div class="doc-meta">
+        <div><b>Live site:</b> <a href="https://seyounglee2001.github.io/trend-tracker/" target="_blank" rel="noopener">seyounglee2001.github.io/trend-tracker ↗</a></div>
+        <div><b>Code:</b> <a href="https://github.com/seyounglee2001/trend-tracker" target="_blank" rel="noopener">github.com/seyounglee2001/trend-tracker ↗</a></div>
+        <div><b>Timeline:</b> November 6 – 13, 2026</div>
+        <div><b>Tech stack:</b> Claude · Python (requests, Hugging Face datasets, pandas, numpy, statsforecast) · JavaScript/HTML/CSS (no framework; hand-drawn SVG charts) · Forecasting with ETS (AutoETS) · Hosted on GitHub Pages</div>
+      </div>
+      <p class="doc-lede">Search one of 84 fashion aesthetics to see what it looks like, how popular it has been since 2015, and a 12-month forecast of where it’s headed.</p>
+
+      <h3>Why</h3>
+      <p>In a conversation with the co-founder of OOTD.com, it came up how hard it is to keep track of fashion trends. Aesthetics now rise and fade within a few days, and nothing shows whether a look is still climbing or already on its way out. This project tests whether free public attention data (Wikipedia views and Google searches) can show that life cycle and forecast it.</p>
+
+      <h3>Process</h3>
+      <h4>Step 1: Creating the catalog</h4>
+      <ul>
+        <li><b>Data:</b> a list of 84 aesthetics and their summaries and key pieces, first drafted with Claude and edited by hand (<code>aesthetics_list.json</code>, <code>curated.json</code>). Colors, brands and motifs come from the Aesthetics Wiki dataset on Hugging Face.</li>
+        <li><b>How:</b> <code>check_wiki.py</code> checks each aesthetic’s Wikipedia title through the Wikipedia API and fixes redirects. <code>build-catalog.py</code> matches each aesthetic to the dataset (exact name, then fuzzy match; 66 of 84 matched) and merges in the curated content, which always wins.</li>
+        <li><b>Output:</b> <code>docs/data/catalog.json</code></li>
+      </ul>
+      <h4>Step 2: Pulling popularity data</h4>
+      <ul>
+        <li><b>Wikipedia (40 aesthetics):</b> <code>fetch-trends.py</code> pulls monthly page views since July 2015 from the Wikimedia Pageviews API for aesthetics with their own article.</li>
+        <li><b>Google Trends (44 aesthetics):</b> for the rest, <code>make_gt_batches.py</code> builds 11 pre-filled Google Trends links, which are downloaded by hand. Each batch includes “dark academia” as a shared anchor, so <code>import_google_trends.py</code> can rescale every batch onto one comparable scale.</li>
+        <li><b>Output:</b> one monthly history per aesthetic in <code>docs/data/trends/</code></li>
+      </ul>
+      <h4>Step 3: Forecasting and labeling</h4>
+      <ul>
+        <li><b>Forecast:</b> <code>forecast.py</code> fits an ETS model to each history and projects 12 months ahead with an 80% confidence range, using yearly seasonality when there are 3+ years of data.</li>
+        <li><b>Accuracy check:</b> it hides the last 6 months, forecasts them, and compares against a “nothing changes” guess. ETS won on 31 of 72 testable aesthetics, roughly a tie overall.</li>
+        <li><b>Label:</b> each aesthetic is tagged rising, emerging, at its peak, steady, declining or past its peak, based on year-over-year growth, forecast growth and distance from its all-time high.</li>
+        <li><b>Output:</b> forecasts added to each trend file, plus <code>docs/data/summary.json</code></li>
+      </ul>
+      <h4>Step 4: Building the site</h4>
+      <p>A static site in <code>docs/</code> reads the JSON files and shows a search page (by aesthetic, clothing piece or brand), an aesthetic page with its chart, forecast, key pieces and palette, an A-to-Z list filterable by status, and an About page.</p>
+
+      <h3>Future steps</h3>
+      <ul>
+        <li>Add many more aesthetics, people and micro-trends.</li>
+        <li>Build a wide database of aesthetics, refreshed automatically, to track their trends over time.</li>
+        <li>Add trends for individual clothing items, color palettes, and more.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
 <script>
 (() => {
   // ---------- projects ----------
   const projects = [
-    // href: paste each project's link between the quotes to make its card clickable
-    {t:"Capturing the Trends and Microtrends: From Carolyn Bessette’s Elegance to the Ethereal Whimsigoth", c:"--pink",
-     y:"November 2026", img:"assets/project-4.jpg", alt:"Homepage of the Trend Tracker site, with a search bar for fashion aesthetics surrounded by outfit photos", href:"https://github.com/seyounglee2001/trend-tracker",
-     m:["Python","Forecasting (ETS)","Pandas","JavaScript"],
-     d:"Fashion aesthetics rise and fade faster than ever, from grunge to mob wife to cottagecore. This project tracks 84 aesthetics over time and forecasts where they’re headed. Search an aesthetic or a clothing piece to see what it looks like (key pieces, color palette and brands), how its popularity has moved month by month since 2015 using Wikipedia pageviews and Google Trends, and a 12-month forecast with a confidence range."},
-    {t:"Assessing Readmission Risk in Cognitively Impaired Solid Organ Transplant Recipients", c:"--blue",
-     y:"August 2026 – present", img:"assets/project-1.mp4", poster:"assets/project-1.jpg", alt:"CT scan of a patient’s chest on a radiology workstation", href:"https://github.com/seyounglee2001/CognitiveImpairmentTransplantRecipients_HealthcareUtilization",
-     m:["Scikit-learn","Matplotlib","Pandas"],
-     d:"Organ transplant recipients with cognitive impairment face extra challenges after surgery, from managing complex medication schedules to keeping up with follow-up care, which can put them at higher risk of readmission. This project aims to identify those patients early by building a model that predicts hospital utilization and readmission risk, using NewYork-Presbyterian patient data from 2012 to 2024. The goal is to help clinical staff target support where it’s needed most and improve outcomes after transplant."},
-    {t:"How Does Human Behavior Change Under Heat? Predicting Temperature-Induced Conflict", c:"--orange",
-     y:"August 2023 – December 2023", img:"assets/project-2.mp4", poster:"assets/project-2.jpg", alt:"Sun setting over mountains and a city in the Middle East", href:"https://github.com/seyounglee2001/ClimateAndConflict",
-     m:["Time series","Forecasting","Decomposition (R)"],
-     d:"As the planet warms, a pressing question is whether climate change will make the world more violent. Researchers have long debated a link between climate stress and conflict, and work published in Political Geography (Nordås &amp; Gleditsch, 2007) called for more rigorous evidence on whether that link holds. This project addresses that question by testing whether rising temperatures can predict the occurrence of conflict, both globally and within the Middle East, a region facing some of the most severe climate pressures."},
-    {t:"Modeling Sentiment Toward Ingredients and Ingredient-Pairs", c:"--green",
-     y:"January 2024 – May 2024", img:"assets/project-3.jpg", alt:"Illustration of a bowl of smiling vegetables and fruit", href:"https://github.com/seyounglee2001/IngredientsAndSentiment",
-     m:["R","Pandas","TextBlob","BeautifulSoup"],
-     d:"What makes a recipe a crowd-pleaser? By analyzing the sentiment of recipe comments, this project uncovers which ingredients and ingredient pairings people respond to most positively, and how nutritional value shapes their enjoyment."}
+    // doc: id of the <dialog> write-up that opens when the card is clicked
+    {t:"Trend Tracker: Search an Aesthetic, See Its Trends", c:"--pink",
+     y:"November 6 – 13, 2026", img:"assets/trend-tracker.mp4", poster:"assets/trend-tracker-poster.jpg", alt:"Screen recording of the Trend Tracker site", doc:"doc-trend-tracker",
+     m:["Python","pandas","statsforecast (ETS)","JavaScript/HTML/CSS","Claude","GitHub Pages"],
+     d:"Search 84 fashion aesthetics to see what each looks like, how its popularity has moved since 2015 (Wikipedia and Google Trends), and a 12-month forecast of where it’s headed."}
   ];
   const grid = document.getElementById("projects");
+  if(projects.length===1) grid.classList.add("single");
   grid.innerHTML = projects.map((p,i)=>`
-    <article class="proj${p.href?" linked":""}" style="--c:var(${p.c})">
+    <article class="proj${p.href?" linked":""}${p.doc?" open-doc":""}" style="--c:var(${p.c})"${p.doc?` data-doc="${p.doc}"`:""}>
       ${/\.(mp4|webm)$/i.test(p.img)?`<video class="media" src="${p.img}"${p.poster?` poster="${p.poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${p.alt}"></video>`:`<img class="media" src="${p.img}" alt="${p.alt}" loading="lazy">`}
       <span class="year">${p.y}</span>
-      <h3>${p.href?`<a class="stretch" href="${p.href}" target="_blank" rel="noopener">${p.t} <span aria-hidden="true">↗</span></a>`:p.t}</h3>
+      <h3>${p.doc?`<button type="button" class="stretch doc-btn">${p.t}</button>`:p.href?`<a class="stretch" href="${p.href}" target="_blank" rel="noopener">${p.t} <span aria-hidden="true">↗</span></a>`:p.t}</h3>
       <div class="meta">${p.m.map(x=>`<span>${x}</span>`).join("")}</div>
       <p>${p.d}</p>
+      ${p.doc?`<span class="more" aria-hidden="true">Read the write-up →</span>`:""}
     </article>`).join("");
+
+  // ---------- project popups ----------
+  function openDoc(id){
+    const dlg=document.getElementById(id); if(!dlg||dlg.open) return;
+    dlg.showModal(); document.body.classList.add("doc-lock");
+    dlg.querySelector(".doc-scroll").scrollTop=0;
+    const v=dlg.querySelector("video"); if(v){ v.currentTime=0; v.play().catch(()=>{}); }
+  }
+  grid.addEventListener("click", e=>{ const card=e.target.closest(".proj[data-doc]"); if(card) openDoc(card.dataset.doc); });
+  document.querySelectorAll("dialog.doc").forEach(dlg=>{
+    dlg.addEventListener("close",()=>{ document.body.classList.remove("doc-lock"); const v=dlg.querySelector("video"); if(v) v.pause(); });
+    dlg.querySelector("[data-close]").addEventListener("click",()=>dlg.close());
+    dlg.addEventListener("click", e=>{ if(e.target===dlg) dlg.close(); });  // click on the dimmed backdrop
+  });
 
 
   // ---------- helpers ----------
