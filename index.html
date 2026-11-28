@@ -169,7 +169,7 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .grid.single .proj .media{grid-row:1 / -1;align-self:center}
 @media (max-width:720px){.grid.single .proj{display:flex}}
 /* project write-up popup */
-.doc{width:min(900px,100vw);height:100vh;height:100dvh;max-height:none;max-width:none;margin:0 auto;padding:0;border:0;border-inline:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
+.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
 .doc::backdrop{background:rgba(42,33,24,.45)}
 .doc[open]{display:flex;flex-direction:column;inset:0;animation:docIn .22s ease-out}
 @keyframes docIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -181,14 +181,14 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-body h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;line-height:1.25;margin:0 0 6px;padding-right:8px}
 .doc-body h3{font-size:23px;font-weight:600;margin:32px 0 10px}
 .doc-body h4{font-size:19.5px;font-weight:600;margin:24px 0 8px}
-.doc-body p,.doc-body li{font-size:17px;line-height:1.7}
+.doc-body p,.doc-body li{font-size:16px;line-height:1.7}
 .doc-body p{margin:0 0 10px}
 .doc-body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
 .doc-body a{color:var(--pink);text-underline-offset:3px}
 .doc-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);padding:1px 5px;border-radius:3px}
-.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:6px;font-size:16px}
+.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:6px;font-size:15px}
 .doc-meta b{font-weight:600}
-.doc-lede{font-size:19px!important}
+.doc-lede{font-size:18px!important}
 body.doc-lock{overflow:hidden}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
