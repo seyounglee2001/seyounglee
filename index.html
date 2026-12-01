@@ -7,11 +7,11 @@
 <title>Seyoung Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Outfit:wght@300..700&display=swap">
 <style>
 /* Layout: a live network map up top acts as the site's hero and nav; each colored cluster is a section, the legend is the menu, content sits below. */
 :root{
-  --bg:#fff2e0;
+  --bg:#fff8ee;
   --paper:#fbe7cc;
   --fg:#2a2118;
   --muted:#7a6a58;
@@ -30,10 +30,10 @@
   --font-body:"Quicksand","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;
   --font-mono:"Quicksand","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;
 }
-/* Single warm-light look by choice: the background is always #fff2e0. */
+/* Single warm-light look by choice: the background is always #fff8ee. */
 
 *{box-sizing:border-box}
-html{color-scheme:light;background:#fff2e0}
+html{color-scheme:light;background:#fff8ee}
 body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -136,11 +136,11 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .proj{border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);transition:border-color .2s,transform .2s}
 .proj:hover{border-color:var(--c);transform:translateY(-2px)}
 .proj .media{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--paper)}
-.proj h3{margin:0;font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}
+.proj h3{margin:0;font-size:15px;font-weight:500;line-height:1.3;text-wrap:balance}
 .proj p a{color:var(--c);text-underline-offset:2px}
-.proj .pts{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.proj .pts{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:4px}
 .proj .pts b{color:var(--fg);font-weight:500}
-.proj p{margin:0;color:var(--muted);font-size:15px}
+.proj p{margin:0;color:var(--muted);font-size:13.5px}
 .proj{position:relative}
 .proj .stretch{text-decoration:none;color:inherit}
 .proj .stretch span{color:var(--c)}
@@ -157,19 +157,19 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .resume-open{margin:12px 0 0;font-size:14px}
 .resume-open a{text-decoration:none;border-bottom:1px solid var(--line)}
 .resume-open a:hover{border-color:currentColor}
-.proj .meta span{font:400 12px var(--font-mono);color:var(--muted)}
+.proj .meta span{font:400 11px var(--font-mono);color:var(--muted)}
 .proj .meta span::after{content:"·";margin-left:6px}
 .proj .meta span:last-child::after{content:""}
-.proj .year{font:500 12px var(--font-mono);color:var(--c)}
+.proj .year{font:500 11px var(--font-mono);color:var(--c)}
 .proj.open-doc{cursor:pointer}
 .doc-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:inherit}
-.proj .more{margin-top:auto;font-size:14px;font-weight:600;color:var(--c)}
+.proj .more{margin-top:auto;font-size:13px;font-weight:600;color:var(--c)}
 .grid.single{grid-template-columns:minmax(0,1fr);max-width:960px}
 .grid.single .proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:28px;row-gap:10px;align-items:start}
 .grid.single .proj .media{grid-row:1 / -1;align-self:center}
 @media (max-width:720px){.grid.single .proj{display:flex}}
 /* project write-up popup */
-.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
+.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
 .doc::backdrop{background:rgba(42,33,24,.45)}
 .doc[open]{display:flex;flex-direction:column;inset:0;animation:docIn .22s ease-out}
 @keyframes docIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -177,18 +177,19 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-close:hover{border-color:var(--fg)}
 .doc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:var(--paper);border-bottom:1px solid var(--line)}
-.doc-body{padding:28px clamp(20px,4vw,44px) 40px}
-.doc-body h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;line-height:1.25;margin:0 0 6px;padding-right:8px}
-.doc-body h3{font-size:23px;font-weight:600;margin:32px 0 10px}
-.doc-body h4{font-size:19.5px;font-weight:600;margin:24px 0 8px}
-.doc-body p,.doc-body li{font-size:16px;line-height:1.7}
+.doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Outfit","Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:0}
+.doc-body h2{font-size:clamp(21px,2.3vw,26px);font-weight:650;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;padding-right:8px}
+.doc-body h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
+.doc-body h4{font-size:14.5px;font-weight:600;margin:20px 0 6px}
+.doc-body p,.doc-body li{font-size:14px;line-height:1.65}
+.doc-body ul ul{margin:6px 0 0;list-style:circle}
 .doc-body p{margin:0 0 10px}
 .doc-body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
 .doc-body a{color:var(--pink);text-underline-offset:3px}
 .doc-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);padding:1px 5px;border-radius:3px}
-.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:6px;font-size:15px}
+.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:12px 14px;background:var(--paper);border-radius:6px;font-size:13px;line-height:1.55}
 .doc-meta b{font-weight:600}
-.doc-lede{font-size:18px!important}
+.doc-lede{font-size:15.5px!important}
 body.doc-lock{overflow:hidden}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
@@ -303,8 +304,8 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
       </div>
       <p class="doc-lede">Search one of 84 fashion aesthetics to see what it looks like, how popular it has been since 2015, and a 12-month forecast of where it’s headed.</p>
 
-      <h3>Why</h3>
-      <p>In a conversation with the co-founder of OOTD.com, it came up how hard it is to keep track of fashion trends. Aesthetics now rise and fade within a few days, and nothing shows whether a look is still climbing or already on its way out. This project tests whether free public attention data (Wikipedia views and Google searches) can show that life cycle and forecast it.</p>
+      <h3>Purpose</h3>
+      <p>During a conversation with the co-founder of OOTD.com, we discussed the growing challenge of keeping up with today’s ever-evolving fashion trends. Aesthetics now rise and fade within a few days, and nothing shows whether a clothing item or an aesthetic is still trending or already on its way out. This project tests whether free public attention data (Wikipedia views and Google searches) can show that life cycle and forecast it.</p>
 
       <h3>Process</h3>
       <h4>Step 1: Creating the catalog</h4>
@@ -329,10 +330,14 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
       <h4>Step 4: Building the site</h4>
       <p>A static site in <code>docs/</code> reads the JSON files and shows a search page (by aesthetic, clothing piece or brand), an aesthetic page with its chart, forecast, key pieces and palette, an A-to-Z list filterable by status, and an About page.</p>
 
-      <h3>Future steps</h3>
+      <h3>Limitations &amp; Future steps</h3>
       <ul>
-        <li>Add many more aesthetics, people and micro-trends.</li>
-        <li>Build a wide database of aesthetics, refreshed automatically, to track their trends over time.</li>
+        <li>Assessing ‘popularity’
+          <ul>
+            <li>Currently, popularity is assessed by Wikipedia views, but other factors should also be taken into consideration, such as Google or AI search trends.</li>
+          </ul>
+        </li>
+        <li>Build a wider database of aesthetics.</li>
         <li>Add trends for individual clothing items, color palettes, and more.</li>
       </ul>
     </div>
