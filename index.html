@@ -7,7 +7,7 @@
 <title>Seyoung Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Outfit:wght@300..700&display=swap">
 <style>
 /* Layout: a live network map up top acts as the site's hero and nav; each colored cluster is a section, the legend is the menu, content sits below. */
 :root{
@@ -136,11 +136,11 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .proj{border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);transition:border-color .2s,transform .2s}
 .proj:hover{border-color:var(--c);transform:translateY(-2px)}
 .proj .media{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--paper)}
-.proj h3{margin:0;font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}
+.proj h3{margin:0;font-size:15px;font-weight:500;line-height:1.3;text-wrap:balance}
 .proj p a{color:var(--c);text-underline-offset:2px}
-.proj .pts{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.proj .pts{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:4px}
 .proj .pts b{color:var(--fg);font-weight:500}
-.proj p{margin:0;color:var(--muted);font-size:15px}
+.proj p{margin:0;color:var(--muted);font-size:13.5px}
 .proj{position:relative}
 .proj .stretch{text-decoration:none;color:inherit}
 .proj .stretch span{color:var(--c)}
@@ -157,19 +157,19 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .resume-open{margin:12px 0 0;font-size:14px}
 .resume-open a{text-decoration:none;border-bottom:1px solid var(--line)}
 .resume-open a:hover{border-color:currentColor}
-.proj .meta span{font:400 12px var(--font-mono);color:var(--muted)}
+.proj .meta span{font:400 11px var(--font-mono);color:var(--muted)}
 .proj .meta span::after{content:"·";margin-left:6px}
 .proj .meta span:last-child::after{content:""}
-.proj .year{font:500 12px var(--font-mono);color:var(--c)}
+.proj .year{font:500 11px var(--font-mono);color:var(--c)}
 .proj.open-doc{cursor:pointer}
 .doc-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:inherit}
-.proj .more{margin-top:auto;font-size:14px;font-weight:600;color:var(--c)}
+.proj .more{margin-top:auto;font-size:13px;font-weight:600;color:var(--c)}
 .grid.single{grid-template-columns:minmax(0,1fr);max-width:960px}
 .grid.single .proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:28px;row-gap:10px;align-items:start}
 .grid.single .proj .media{grid-row:1 / -1;align-self:center}
 @media (max-width:720px){.grid.single .proj{display:flex}}
 /* project write-up popup */
-.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
+.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
 .doc::backdrop{background:rgba(42,33,24,.45)}
 .doc[open]{display:flex;flex-direction:column;inset:0;animation:docIn .22s ease-out}
 @keyframes docIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -177,7 +177,7 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-close:hover{border-color:var(--fg)}
 .doc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:var(--paper);border-bottom:1px solid var(--line)}
-.doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"cv11","ss01";letter-spacing:-.005em}
+.doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Outfit","Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:0}
 .doc-body h2{font-size:clamp(21px,2.3vw,26px);font-weight:650;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;padding-right:8px}
 .doc-body h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
 .doc-body h4{font-size:14.5px;font-weight:600;margin:20px 0 6px}
