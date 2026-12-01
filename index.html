@@ -7,7 +7,7 @@
 <title>Seyoung Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
 /* Layout: a live network map up top acts as the site's hero and nav; each colored cluster is a section, the legend is the menu, content sits below. */
 :root{
@@ -178,9 +178,10 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:#f1f1ef;border-bottom:1px solid var(--line)}
 .doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
-.doc-body h2,.doc-body h3,.doc-lede{font-family:"Newsreader",Georgia,"Times New Roman",serif}
-.doc-body h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.01em}
-.doc-body h3{font-weight:500;font-size:20px;letter-spacing:0}
+/* one font for the whole popup: Hanken Grotesk (Trend Tracker's sans) */
+.doc,.doc *,.doc pre,.doc code,.doc button{font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif!important}
+.doc-body h2{font-weight:600;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.015em}
+.doc-body h3{font-weight:600;font-size:17px;letter-spacing:-.005em}
 .doc-body h2{font-size:clamp(21px,2.3vw,26px);font-weight:650;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;padding-right:8px}
 .doc-body h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
 .doc-body h4{font-size:14.5px;font-weight:600;margin:20px 0 6px}
@@ -336,12 +337,12 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <p class="ex-label">Example · Whimsigoth in <code>catalog.json</code></p>
 <pre><span class="s">"Whimsigoth"</span>: {
   <span class="k">"summary"</span>: <span class="s">"90s mystical goth: celestial prints, velvet and witchy softness."</span>,
-  <span class="k">"items"</span>:   [<span class="s">"velvet maxi dress"</span>, <span class="s">"crushed velvet top"</span>, <span class="s">"celestial-print scarf"</span>,
-              <span class="s">"crystal pendant"</span>, <span class="s">"lace-up boots"</span>, <span class="s">"sheer duster"</span>],
-  <span class="k">"colors"</span>:  [<span class="s">"Deep blues and oranges"</span>, <span class="s">"bits of black/purple"</span>],
-  <span class="k">"motifs"</span>:  [<span class="s">"Warm colors"</span>, <span class="s">"supernatural beings"</span>],
+  <span class="k">"items"</span>: [<span class="s">"velvet maxi dress"</span>, <span class="s">"crushed velvet top"</span>, <span class="s">"celestial-print scarf"</span>,
+      <span class="s">"crystal pendant"</span>, <span class="s">"lace-up boots"</span>, <span class="s">"sheer duster"</span>],
+  <span class="k">"colors"</span>: [<span class="s">"Deep blues and oranges"</span>, <span class="s">"bits of black/purple"</span>],
+  <span class="k">"motifs"</span>: [<span class="s">"Warm colors"</span>, <span class="s">"supernatural beings"</span>],
   <span class="k">"related"</span>: [<span class="s">"cottagecore"</span>, <span class="s">"goth"</span>, <span class="s">"hippie"</span>],
-  <span class="k">"wiki_title"</span>: null   <span class="c"># no Wikipedia article, so it uses Google Trends</span>
+  <span class="k">"wiki_title"</span>: null  <span class="c"># no Wikipedia article, so it uses Google Trends</span>
 }</pre>
       </div>
       <h4>Step 2: Pulling popularity data</h4>
@@ -378,19 +379,21 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <p class="ex-label">Example · the forecast code, and its output for Whimsigoth</p>
 <pre><span class="c"># forecast.py</span>
 <span class="k">def</span> fit_ets(values, start, h, season):
-    df = pd.DataFrame({<span class="s">"unique_id"</span>: <span class="s">"s"</span>,
-                       <span class="s">"ds"</span>: pd.date_range(start, periods=len(values), freq=<span class="s">"MS"</span>),
-                       <span class="s">"y"</span>: values})
+    df = pd.DataFrame({
+        <span class="s">"unique_id"</span>: <span class="s">"s"</span>,
+        <span class="s">"ds"</span>: pd.date_range(start, periods=len(values), freq=<span class="s">"MS"</span>),
+        <span class="s">"y"</span>: values,
+    })
     sf = StatsForecast(models=[AutoETS(season_length=season, alias=<span class="s">"ets"</span>)], freq=<span class="s">"MS"</span>)
-    fc = sf.forecast(df=df, h=h, level=[<span class="s">80</span>])    <span class="c"># 12 months ahead, 80% range</span>
+    fc = sf.forecast(df=df, h=h, level=[<span class="s">80</span>])  <span class="c"># 12 months ahead, 80% range</span>
     <span class="k">return</span> fc[<span class="s">"ets"</span>], fc[<span class="s">"ets-lo-80"</span>], fc[<span class="s">"ets-hi-80"</span>]</pre>
 <pre><span class="c"># docs/data/trends/whimsigoth.json</span>
-<span class="k">"model"</span>:  <span class="s">"ETS (season=12)"</span>,   <span class="c"># 11 years of data, so yearly seasonality</span>
+<span class="k">"model"</span>: <span class="s">"ETS (season=12)"</span>,  <span class="c"># 11 years of data, so yearly seasonality</span>
 <span class="k">"status"</span>: <span class="s">"rising"</span>,
 <span class="k">"metrics"</span>: {<span class="k">"yoy_growth"</span>: 0.613, <span class="k">"forecast_growth"</span>: 0.39, <span class="k">"backtest_skill"</span>: 0.101},
 <span class="k">"forecast"</span>: [
-  {<span class="k">"date"</span>: <span class="s">"2026-12"</span>, <span class="k">"value"</span>: 9.28,  <span class="k">"lo"</span>: 8.21, <span class="k">"hi"</span>: 10.34},
-  {<span class="k">"date"</span>: <span class="s">"2027-01"</span>, <span class="k">"value"</span>: 9.48,  <span class="k">"lo"</span>: 8.38, <span class="k">"hi"</span>: 10.59},
+  {<span class="k">"date"</span>: <span class="s">"2026-12"</span>, <span class="k">"value"</span>: 9.28, <span class="k">"lo"</span>: 8.21, <span class="k">"hi"</span>: 10.34},
+  {<span class="k">"date"</span>: <span class="s">"2027-01"</span>, <span class="k">"value"</span>: 9.48, <span class="k">"lo"</span>: 8.38, <span class="k">"hi"</span>: 10.59},
   <span class="c">…</span>
   {<span class="k">"date"</span>: <span class="s">"2027-11"</span>, <span class="k">"value"</span>: 11.57, <span class="k">"lo"</span>: 9.94, <span class="k">"hi"</span>: 13.21}
 ]</pre>
