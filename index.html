@@ -169,14 +169,14 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .grid.single .proj .media{grid-row:1 / -1;align-self:center}
 @media (max-width:720px){.grid.single .proj{display:flex}}
 /* project write-up popup */
-.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
+.doc{width:min(900px,calc(100vw - 24px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:none;max-width:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--fg);box-shadow:0 24px 70px rgba(42,33,24,.28);overflow:hidden}
 .doc::backdrop{background:rgba(42,33,24,.45)}
 .doc[open]{display:flex;flex-direction:column;inset:0;animation:docIn .22s ease-out}
 @keyframes docIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.doc-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 22px/1 var(--font-body);cursor:pointer;display:grid;place-items:center}
+.doc-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--fg);font:500 22px/1 var(--font-body);cursor:pointer;display:grid;place-items:center}
 .doc-close:hover{border-color:var(--fg)}
 .doc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:var(--paper);border-bottom:1px solid var(--line)}
+.doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:#f1f1ef;border-bottom:1px solid var(--line)}
 .doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
 .doc-body h2,.doc-body h3,.doc-lede{font-family:"Newsreader",Georgia,"Times New Roman",serif}
 .doc-body h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.01em}
@@ -189,11 +189,26 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-body p{margin:0 0 10px}
 .doc-body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
 .doc-body a{color:var(--pink);text-underline-offset:3px}
-.doc-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);padding:1px 5px;border-radius:3px}
-.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:12px 14px;background:var(--paper);border-radius:6px;font-size:13px;line-height:1.55}
+.doc-body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:#f1f1ef;padding:1px 5px;border-radius:3px}
+.doc-meta{display:grid;gap:4px;margin:14px 0 18px;padding:12px 14px;background:#f1f1ef;border-radius:6px;font-size:13px;line-height:1.55}
 .doc-meta b{font-weight:600}
 .doc-lede{font-size:15.5px!important}
 body.doc-lock{overflow:hidden}
+/* worked example under each step */
+.ex{margin:10px 0 6px;border:1px solid #e6e4df;border-radius:6px;background:#fafaf8;overflow:hidden}
+.ex-label{margin:0!important;padding:7px 12px;font-size:11px!important;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a7670;border-bottom:1px solid #e6e4df;line-height:1.4!important}
+.ex pre{margin:0;padding:12px 14px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#2a2118;white-space:pre}
+.ex pre .k{color:#a2457f}.ex pre .c{color:#8a857c}.ex pre .s{color:#2f6f4f}
+.ex table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.ex th,.ex td{padding:6px 14px;text-align:left;border-bottom:1px solid #eeece8}
+.ex th{font-weight:600;color:#7a7670;font-size:12px}
+.ex td.n,.ex th.n{text-align:right}
+.ex tr:last-child td{border-bottom:0}
+.ex tr.peak td{font-weight:600}
+.ex-split{display:grid;grid-template-columns:minmax(0,1fr)}
+.ex-split pre+pre{border-top:1px solid #e6e4df}
+.ex img{display:block;width:100%;height:auto}
+.ex-note{margin:0!important;padding:8px 14px 10px;font-size:12.5px!important;color:#7a7670;border-top:1px solid #e6e4df}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .tabs a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:500;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
@@ -317,12 +332,41 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <li><b>How:</b> <code>check_wiki.py</code> checks each aesthetic’s Wikipedia title through the Wikipedia API and fixes redirects. <code>build-catalog.py</code> matches each aesthetic to the dataset (exact name, then fuzzy match; 66 of 84 matched) and merges in the curated content, which always wins.</li>
         <li><b>Output:</b> <code>docs/data/catalog.json</code></li>
       </ul>
+      <div class="ex">
+        <p class="ex-label">Example · Clean Girl in <code>catalog.json</code></p>
+<pre><span class="s">"Clean Girl"</span>: {
+  <span class="k">"summary"</span>: <span class="s">"Polished, minimal and dewy, with effortless basics."</span>,
+  <span class="k">"items"</span>:   [<span class="s">"slicked-back bun"</span>, <span class="s">"gold hoop earrings"</span>, <span class="s">"white tank top"</span>,
+              <span class="s">"linen trousers"</span>, <span class="s">"minimal makeup"</span>],
+  <span class="k">"colors"</span>:  [<span class="s">"Whites"</span>, <span class="s">"creams"</span>, <span class="s">"neutral tones"</span>],
+  <span class="k">"brands"</span>:  [<span class="s">"Everlane"</span>, <span class="s">"COS"</span>, <span class="s">"Muji"</span>],
+  <span class="k">"related"</span>: [<span class="s">"barbiecore"</span>, <span class="s">"mob-wife"</span>, <span class="s">"coastal-grandmother"</span>, <span class="s">"office-siren"</span>],
+  <span class="k">"wiki_title"</span>: <span class="s">"Clean_girl_aesthetic"</span>
+}</pre>
+      </div>
       <h4>Step 2: Pulling popularity data</h4>
       <ul>
         <li><b>Wikipedia (40 aesthetics):</b> <code>fetch-trends.py</code> pulls monthly page views since July 2015 from the Wikimedia Pageviews API for aesthetics with their own article.</li>
         <li><b>Google Trends (44 aesthetics):</b> for the rest, <code>make_gt_batches.py</code> builds 11 pre-filled Google Trends links, which are downloaded by hand. Each batch includes “dark academia” as a shared anchor, so <code>import_google_trends.py</code> can rescale every batch onto one comparable scale.</li>
         <li><b>Output:</b> one monthly history per aesthetic in <code>docs/data/trends/</code></li>
       </ul>
+      <div class="ex">
+        <p class="ex-label">Example · Clean Girl, monthly Wikipedia page views</p>
+        <table>
+          <thead><tr><th>Month</th><th class="n">Page views</th></tr></thead>
+          <tbody>
+            <tr><td>Mar 2026</td><td class="n">988</td></tr>
+            <tr><td>Apr 2026</td><td class="n">1,688</td></tr>
+            <tr><td>May 2026</td><td class="n">1,281</td></tr>
+            <tr><td>Jun 2026</td><td class="n">1,274</td></tr>
+            <tr><td>Jul 2026</td><td class="n">1,465</td></tr>
+            <tr><td>Aug 2026</td><td class="n">1,715</td></tr>
+            <tr><td>Sep 2026</td><td class="n">2,189</td></tr>
+            <tr class="peak"><td>Oct 2026</td><td class="n">3,675</td></tr>
+          </tbody>
+        </table>
+        <p class="ex-note">Source: the <code>Clean_girl_aesthetic</code> article, saved to <code>docs/data/trends/clean-girl.json</code>. October 2026 is its all-time high.</p>
+      </div>
       <h4>Step 3: Forecasting and labeling</h4>
       <ul>
         <li><b>Forecast:</b> <code>forecast.py</code> fits an ETS model to each history and projects 12 months ahead with an 80% confidence range, using yearly seasonality when there are 3+ years of data.</li>
@@ -330,8 +374,32 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <li><b>Label:</b> each aesthetic is tagged rising, emerging, at its peak, steady, declining or past its peak, based on year-over-year growth, forecast growth and distance from its all-time high.</li>
         <li><b>Output:</b> forecasts added to each trend file, plus <code>docs/data/summary.json</code></li>
       </ul>
+      <div class="ex ex-split">
+        <p class="ex-label">Example · the forecast code, and its output for Clean Girl</p>
+<pre><span class="c"># forecast.py</span>
+<span class="k">def</span> fit_ets(values, start, h, season):
+    df = pd.DataFrame({<span class="s">"unique_id"</span>: <span class="s">"s"</span>,
+                       <span class="s">"ds"</span>: pd.date_range(start, periods=len(values), freq=<span class="s">"MS"</span>),
+                       <span class="s">"y"</span>: values})
+    sf = StatsForecast(models=[AutoETS(season_length=season, alias=<span class="s">"ets"</span>)], freq=<span class="s">"MS"</span>)
+    fc = sf.forecast(df=df, h=h, level=[<span class="s">80</span>])    <span class="c"># 12 months ahead, 80% range</span>
+    <span class="k">return</span> fc[<span class="s">"ets"</span>], fc[<span class="s">"ets-lo-80"</span>], fc[<span class="s">"ets-hi-80"</span>]</pre>
+<pre><span class="c"># docs/data/trends/clean-girl.json</span>
+<span class="k">"model"</span>:  <span class="s">"ETS (season=1)"</span>,
+<span class="k">"status"</span>: <span class="s">"rising"</span>,
+<span class="k">"forecast"</span>: [
+  {<span class="k">"date"</span>: <span class="s">"2026-11"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 3089.64, <span class="k">"hi"</span>: 4260.06},
+  {<span class="k">"date"</span>: <span class="s">"2026-12"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 2847.28, <span class="k">"hi"</span>: 4502.43},
+  <span class="c">…</span>
+  {<span class="k">"date"</span>: <span class="s">"2027-10"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 1647.80, <span class="k">"hi"</span>: 5701.90}
+]</pre>
+      </div>
       <h4>Step 4: Building the site</h4>
       <p>A static site in <code>docs/</code> reads the JSON files and shows a search page (by aesthetic, clothing piece or brand), an aesthetic page with its chart, forecast, key pieces and palette, an A-to-Z list filterable by status, and an About page.</p>
+      <div class="ex">
+        <p class="ex-label">Example · the Clean Girl page on the live site</p>
+        <img src="assets/clean-girl-forecast.jpg" alt="Trend Tracker chart for Clean Girl: monthly Wikipedia views rising sharply through October 2026, then a flat dashed forecast line with a widening shaded range through 2027" loading="lazy" width="1400" height="958">
+      </div>
 
       <h3>Limitations &amp; Future steps</h3>
       <ul>
