@@ -209,6 +209,8 @@ body.doc-lock{overflow:hidden}
 .ex-split{display:grid;grid-template-columns:minmax(0,1fr)}
 .ex-split pre+pre{border-top:1px solid #e6e4df}
 .ex img{display:block;width:100%;height:auto}
+.ex pre+.ex-note,.ex table+pre{border-top:1px solid #e6e4df}
+.doc-inline-video{display:block;width:100%;max-width:560px;height:auto;margin:6px auto 16px;border:1px solid #e6e4df;border-radius:6px;background:#f1f1ef}
 .ex-note{margin:0!important;padding:8px 14px 10px;font-size:12.5px!important;color:#7a7670;border-top:1px solid #e6e4df}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
@@ -415,6 +417,133 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
   </div>
 </dialog>
 
+<dialog class="doc" id="doc-nyc-health" aria-labelledby="doc-nyc-title">
+  <button class="doc-close" type="button" aria-label="Close" data-close>&times;</button>
+  <div class="doc-scroll">
+    <video class="doc-video" style="aspect-ratio:1200/1024;max-height:62vh;object-fit:contain" src="assets/nyc-health-tracker.mp4" poster="assets/nyc-health-tracker-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of the NYC Restaurant Health Tracker map animating quarter by quarter"></video>
+    <div class="doc-body">
+      <h2 id="doc-nyc-title">NYC Restaurant Health Tracker</h2>
+      <div class="doc-meta">
+        <div><b>Live site:</b> <a href="https://seyounglee2001.github.io/nyc_restaurant_health_tracker/" target="_blank" rel="noopener">seyounglee2001.github.io/nyc_restaurant_health_tracker ↗</a></div>
+        <div><b>Code:</b> <a href="https://github.com/seyounglee2001/nyc_restaurant_health_tracker" target="_blank" rel="noopener">github.com/seyounglee2001/nyc_restaurant_health_tracker ↗</a></div>
+        <div><b>Timeline:</b> November 24, 2026 – present</div>
+        <div><b>Tech stack:</b> D3.js v7 · JavaScript · HTML/CSS · Observable Notebooks (prototyping) · GitHub Pages (hosting) · Claude (AI pair programmer)</div>
+        <div><b>Data:</b> NYC Open Data</div>
+      </div>
+      <p class="doc-lede">An interactive D3.js map of NYC restaurant inspection results by neighborhood, animated quarter by quarter from 2022.</p>
+
+      <h3>Purpose</h3>
+      <p>NYC is home to about 29,000 restaurants according to NYC Health in 2025, and that much choice can lead to decision paralysis in consumers. Often in Yelp reviews or Maps features, the health inspection grade is not shown. This project turns the city’s inspection records into a tool that:</p>
+      <ul>
+        <li>helps people decide where to eat, and which restaurants to avoid;</li>
+        <li>keeps restaurants accountable for their health compliance;</li>
+        <li>tracks how neighborhoods and restaurants change over time.</li>
+      </ul>
+
+      <h3>Process</h3>
+      <h4>Step 1: Data sources</h4>
+      <p>Two public datasets from NYC Open Data drive the project:</p>
+      <ul>
+        <li><b>DOHMH Restaurant Inspection Results:</b> about three years of inspections, with score, grade, date, cuisine, address and coordinates.</li>
+        <li><b>2020 Neighborhood Tabulation Areas:</b> boundaries for about 260 NYC neighborhoods.</li>
+      </ul>
+      <p>The inspection file has one row per violation, not per inspection, so the first step collapses rows into inspections (keyed by restaurant ID <code>CAMIS</code> + inspection date). Scores are penalty points: 0–13 is an A, 14–27 a B, 28+ a C.</p>
+      <div class="ex">
+        <p class="ex-label">Example (illustrative) · one inspection arrives as three rows</p>
+        <table>
+          <thead><tr><th>CAMIS</th><th>Inspection date</th><th>Violation</th><th class="n">Score</th></tr></thead>
+          <tbody>
+            <tr><td>50012345</td><td>03/14/2024</td><td>Cold food held above 41 F</td><td class="n">18</td></tr>
+            <tr><td>50012345</td><td>03/14/2024</td><td>Evidence of mice</td><td class="n">18</td></tr>
+            <tr><td>50012345</td><td>03/14/2024</td><td>Non-food surface not maintained</td><td class="n">18</td></tr>
+          </tbody>
+        </table>
+        <p class="ex-note">After collapsing: one inspection, score 18, which is B range. Averaging the raw rows would have counted it three times.</p>
+      </div>
+
+      <h4>Step 2: Matching restaurants to neighborhoods</h4>
+      <p>The inspection data has coordinates but no neighborhood. Each restaurant is assigned to the neighborhood whose boundary contains its latitude/longitude (a point-in-polygon test with <code>d3.polygonContains</code>, after a bounding-box check for speed). Each restaurant is also labeled a chain or independent: names are uppercased and stripped of punctuation, and a name with 5+ NYC locations counts as a chain.</p>
+      <div class="ex">
+        <p class="ex-label">Example · location</p>
+<pre><span class="c"># a restaurant at 40.764, -73.923</span>
+1. bounding-box check   <span class="c">→ only nearby neighborhoods are tested</span>
+2. d3.polygonContains   <span class="c">→ falls inside one Astoria neighborhood</span>
+<span class="c">→ all of its inspections are counted in Astoria</span></pre>
+      </div>
+      <div class="ex">
+        <p class="ex-label">Example · chain label</p>
+<pre><span class="s">"Dunkin'"</span>  <span class="c">→</span> DUNKIN
+<span class="s">"DUNKIN"</span>   <span class="c">→</span> DUNKIN
+DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chain</span></pre>
+      </div>
+      <div class="ex">
+        <p class="ex-label">Example (illustrative) · a neighborhood’s average, 2024 Q3</p>
+        <table>
+          <thead><tr><th>Restaurant</th><th class="n">Initial score</th><th>Grade range</th></tr></thead>
+          <tbody>
+            <tr><td>Restaurant A</td><td class="n">25</td><td>B</td></tr>
+            <tr><td>Restaurant B</td><td class="n">21</td><td>B</td></tr>
+            <tr><td>Restaurant C</td><td class="n">13</td><td>A</td></tr>
+            <tr><td>Restaurant D</td><td class="n">12</td><td>A</td></tr>
+            <tr><td>Restaurant E</td><td class="n">10</td><td>A</td></tr>
+            <tr><td>Restaurant F</td><td class="n">7</td><td>A</td></tr>
+          </tbody>
+        </table>
+<pre>average = (25 + 21 + 13 + 12 + 10 + 7) / 6 = 88 / 6 ≈ 14.7</pre>
+        <p class="ex-note">A neighborhood’s score for a quarter is the average of its initial inspection scores in that quarter, and it is only colored with at least 5 inspections. The map colors this one by how far 14.7 sits from the average across all quarters: green below it, coral above it. Clicking the neighborhood shows exactly this list, sorted worst-first by default, with each score and its grade range.</p>
+      </div>
+
+      <h4>Step 3: Building the dashboard</h4>
+      <p>I prototyped in an Observable notebook with D3.js and refined the design over many rounds. Two goals shaped it:</p>
+      <ul>
+        <li><b>Show change over time.</b> A Play button animates the map quarter by quarter. Colors blend between quarters (1-second eased transitions in Lab color space), and a trend chart compares any neighborhood with its borough or the city. One color scale covers the whole timeline, so a color change is a real change.</li>
+        <li><b>Help people decide where to eat, and what to avoid.</b> Every restaurant is a dot colored by its letter grade (A green, B amber, C coral, Grade Pending gray), drawn on a canvas layer so tens of thousands of dots stay fast. Clicking a neighborhood lists its restaurants with their scores. Filters cover borough, cuisine, and chain vs. independent.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example (illustrative) · a restaurant dot over time</p>
+        <table>
+          <thead><tr><th>Grade date</th><th>Grade received</th><th>Dot color</th></tr></thead>
+          <tbody>
+            <tr><td>Feb 20, 2023</td><td>B (after re-inspection)</td><td>Amber in 2023 Q1</td></tr>
+            <tr><td>May 2, 2023</td><td>A</td><td>Green from 2023 Q2 on</td></tr>
+          </tbody>
+        </table>
+        <p class="ex-note">Each dot shows the latest grade a restaurant held by the end of the quarter on screen. Pressing Play shows this restaurant turning from amber to green between 2023 Q1 and Q2.</p>
+      </div>
+      <p>The design went through several versions: a ZIP-code bubble map, then a neighborhood map, then the animated timeline (first Manhattan only, then all five boroughs). I tested a ranked “Where to eat” panel and removed it to keep the focus on the inspection list.</p>
+
+      <h4>Step 4: Building the site</h4>
+      <video class="doc-inline-video" style="aspect-ratio:1000/1104" src="assets/nyc-health-tracker-manhattan.mp4" poster="assets/nyc-health-tracker-manhattan-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording of the live site: Manhattan view, playing the timeline and opening a neighborhood's inspection list"></video>
+      <p>The published site is a static page on GitHub Pages: <code>index.html</code> loads D3 from a CDN, <code>app.js</code> holds the dashboard, and a <code>data/</code> folder holds the inspections CSV and the neighborhood GeoJSON. There is no server or build step; the browser loads both files and computes everything client-side.</p>
+      <p>The raw export (295,706 violation-level rows) was too large for GitHub’s 25 MB browser upload limit. A notebook cell exports a slim copy instead: one row per inspection, keeping only the 13 columns the dashboard uses, with coordinates rounded to 5 decimal places (about 1 meter).</p>
+      <div class="ex">
+        <p class="ex-label">Example · loading the data in <code>app.js</code></p>
+<pre><span class="k">const</span> [raw, neighborhoods] = <span class="k">await</span> Promise.all([
+    d3.csv(<span class="s">"data/inspections.csv"</span>, d3.autoType),
+    d3.json(<span class="s">"data/neighborhoods.geojson"</span>)
+]);</pre>
+        <p class="ex-note"><code>d3.autoType</code> turns scores and coordinates into numbers as the file loads, so the dashboard code runs unchanged from the notebook version.</p>
+      </div>
+
+      <h3>Limitations &amp; Future steps</h3>
+      <h4>Limitations</h4>
+      <ul>
+        <li>The dataset covers only about three years, and the latest quarter is usually incomplete.</li>
+        <li>Most restaurants are inspected about once a year, so a grade can be months old.</li>
+        <li>The chain rule is approximate: store numbers in names (“STARBUCKS 1234”) split a chain, and unrelated restaurants can share a name.</li>
+      </ul>
+      <h4>Future steps</h4>
+      <ul>
+        <li><b>Track cuisines:</b> bring the cuisine-vs-grade analysis (chi-square test, borough-adjusted comparisons) into the live site.</li>
+        <li><b>Track chains vs. independents:</b> a side-by-side view of how each scores, by neighborhood and over time.</li>
+        <li><b>A much larger database:</b> add older inspection years for a longer timeline, and explore ratings, price and hours from other sources (subject to their terms).</li>
+        <li><b>Automatic refresh:</b> a scheduled GitHub Action that pulls new data from NYC Open Data.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+
 <script>
 (() => {
   // ---------- projects ----------
@@ -423,7 +552,11 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
     {t:"Trend Tracker: Search an Aesthetic, See Its Trends", c:"--pink",
      y:"November 6 – 13, 2026", img:"assets/trend-tracker.mp4", poster:"assets/trend-tracker-poster.jpg", alt:"Screen recording of the Trend Tracker site", doc:"doc-trend-tracker",
      m:["Python","pandas","statsforecast (ETS)","JavaScript/HTML/CSS","Claude","GitHub Pages"],
-     d:"Search 84 fashion aesthetics to see what each looks like, how its popularity has moved since 2015 (Wikipedia and Google Trends), and a 12-month forecast of where it’s headed."}
+     d:"Search 84 fashion aesthetics to see what each looks like, how its popularity has moved since 2015 (Wikipedia and Google Trends), and a 12-month forecast of where it’s headed."},
+    {t:"NYC Restaurant Health Tracker", c:"--green",
+     y:"November 24, 2026 – present", img:"assets/nyc-health-tracker.mp4", poster:"assets/nyc-health-tracker-poster.jpg", alt:"Screen recording of the NYC Restaurant Health Tracker map", doc:"doc-nyc-health",
+     m:["D3.js","JavaScript","HTML/CSS","Observable","Claude","GitHub Pages"],
+     d:"An interactive map of NYC restaurant inspection results by neighborhood, animated quarter by quarter from 2022, with every restaurant’s latest letter grade on the map."}
   ];
   const grid = document.getElementById("projects");
   if(projects.length===1) grid.classList.add("single");
@@ -442,11 +575,11 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
     const dlg=document.getElementById(id); if(!dlg||dlg.open) return;
     dlg.showModal(); document.body.classList.add("doc-lock");
     dlg.querySelector(".doc-scroll").scrollTop=0;
-    const v=dlg.querySelector("video"); if(v){ v.currentTime=0; v.play().catch(()=>{}); }
+    dlg.querySelectorAll("video").forEach(v=>{ v.currentTime=0; v.play().catch(()=>{}); });
   }
   grid.addEventListener("click", e=>{ const card=e.target.closest(".proj[data-doc]"); if(card) openDoc(card.dataset.doc); });
   document.querySelectorAll("dialog.doc").forEach(dlg=>{
-    dlg.addEventListener("close",()=>{ document.body.classList.remove("doc-lock"); const v=dlg.querySelector("video"); if(v) v.pause(); });
+    dlg.addEventListener("close",()=>{ document.body.classList.remove("doc-lock"); dlg.querySelectorAll("video").forEach(v=>v.pause()); });
     dlg.querySelector("[data-close]").addEventListener("click",()=>dlg.close());
     dlg.addEventListener("click", e=>{ if(e.target===dlg) dlg.close(); });  // click on the dimmed backdrop
   });
