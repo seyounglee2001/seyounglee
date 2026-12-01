@@ -212,7 +212,7 @@ body.doc-lock{overflow:hidden}
 .ex-split{display:grid;grid-template-columns:minmax(0,1fr)}
 .ex-split pre+pre{border-top:1px solid #e6e4df}
 .ex img{display:block;width:100%;height:auto}
-.ex pre+.ex-note,.ex table+pre{border-top:1px solid #e6e4df}
+.ex pre+.ex-note,.ex table+pre,.ex pre+img{border-top:1px solid #e6e4df}
 .doc-inline-video{display:block;width:100%;max-width:560px;height:auto;margin:6px auto 16px;border:1px solid #e6e4df;border-radius:6px;background:#f1f1ef}
 .ex-note{margin:0!important;padding:8px 14px 10px;font-size:12.5px!important;color:#7a7670;border-top:1px solid #e6e4df}
 
@@ -548,6 +548,105 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
   </div>
 </dialog>
 
+<dialog class="doc" id="doc-equitylens" aria-labelledby="doc-el-title">
+  <button class="doc-close" type="button" aria-label="Close" data-close>&times;</button>
+  <div class="doc-scroll">
+    <img class="doc-video" style="aspect-ratio:1400/879" src="assets/equitylens-dashboard-overview.jpg" alt="The EquityLens dashboard: grade distribution and key numbers for 212 New York hospitals">
+    <div class="doc-body">
+      <h2 id="doc-el-title">EquityLens: Checking NY Hospitals’ Financial Assistance Compliance</h2>
+      <div class="doc-meta">
+        <div><b>Award:</b> 🏆 1st place, 2026 Columbia AI for Health Equity Design Sprint</div>
+        <div><b>Live site:</b> <a href="https://becca-goldrup.github.io/EquityLens/" target="_blank" rel="noopener">becca-goldrup.github.io/EquityLens ↗</a></div>
+        <div><b>Code:</b> <a href="https://github.com/becca-goldrup/EquityLens" target="_blank" rel="noopener">github.com/becca-goldrup/EquityLens ↗</a></div>
+        <div><b>Timeline:</b> November 11 – 14, 2026</div>
+        <div><b>Partner:</b> Community Service Society of New York (CSS)</div>
+        <div><b>Tech stack:</b> Python · Playwright · Amazon Nova (AWS Bedrock) · GitHub Actions · GitHub Pages · Leaflet</div>
+        <div><b>Contributors:</b> Berfin Guzel (M.S. Biomedical Engineering student) · Becca Goldrup (M.S. Data Science student) · Seyoung Lee (M.S. Data Science student) · Claire Pettengill (DNP PMHNP student) · Didi Sanchez (Senior Research Staff Associate, Columbia University Irving Medical Center)</div>
+      </div>
+      <p class="doc-lede">An AI-assisted tracker of how New York hospitals comply with the state’s Hospital Financial Assistance Law, with CSS staff making the final call.</p>
+
+      <h3>Purpose</h3>
+      <p>New York law requires hospitals to help patients with incomes up to 400% of the federal poverty level, and to post clear, complete financial assistance materials. Checking 212 hospitals against 17 legal requirements by hand is slow, and hospitals change their documents all the time. EquityLens does the first pass automatically and keeps people in charge of every final answer.</p>
+
+      <h3>Process</h3>
+      <h4>Step 1: Fetching each hospital’s documents</h4>
+      <ul>
+        <li><b>Data:</b> CSS’s hospital tracker spreadsheet, with each hospital’s financial assistance page.</li>
+        <li><b>How:</b> a real browser (Playwright) opens every page and saves the linked PDFs, Word files and pages. Shared pages are checked once: 212 hospitals share 92 unique financial assistance pages. Sites that refuse automated access are never worked around; a person saves those documents by hand.</li>
+        <li><b>Output:</b> the documents for each site, each split into numbered sentences (<code>[D3.12]</code> is the 12th sentence of document D3).</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · A.O. Fox Memorial Hospital (Oneonta)</p>
+<pre><span class="k">"system"</span>: <span class="s">"Bassett Health"</span>,
+<span class="k">"hfa_url"</span>: <span class="s">"https://www.bassett.org/patients-visitors/billing-insurance/financial-assistance"</span>,
+<span class="k">"county"</span>: <span class="s">"Otsego County"</span>,
+<span class="k">"last_checked"</span>: <span class="s">"2026-11-13"</span></pre>
+      </div>
+
+      <h4>Step 2: Grading against the 17-requirement rubric</h4>
+      <ul>
+        <li><b>Rubric:</b> CSS’s 17 requirements are written down once as data in <code>hfal/criteria.py</code>, and the grader, safety checks, spreadsheet and dashboard all read from it.</li>
+        <li><b>How:</b> Amazon Nova reads all of a site’s documents and answers 17 yes/no questions, following the CSS methodology: application criteria are judged from the application only, summary criteria from the summary only.</li>
+        <li><b>Evidence:</b> the AI never types quotes. It cites sentence numbers, and the code fills in the hospital’s exact wording.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · one of the 17 requirements in <code>hfal/criteria.py</code></p>
+<pre>Criterion(
+    key=<span class="s">"application_posted"</span>, column=<span class="s">"R"</span>, header=<span class="s">"Application Posted"</span>,
+    section=<span class="s">"MATERIALS ON WEBSITE"</span>, scope=<span class="s">"all"</span>,
+    question=<span class="s">"Is a financial assistance application posted?"</span>,
+    yes_proof=<span class="s">"quote"</span>, no_proof=<span class="s">"review"</span>,
+    plain_language=<span class="s">"Hospitals must post their financial assistance application on their website so patients can apply."</span>,
+)</pre>
+      </div>
+
+      <h4>Step 3: Verifying every answer</h4>
+      <ul>
+        <li><b>Rule:</b> a cell only gets yes or no if the cited sentences really exist in the downloaded documents, come from the right document, and nothing contradicts them.</li>
+        <li><b>Otherwise:</b> it goes to REVIEW for a person, with the reason attached. “This document isn’t posted” always goes to a person, because it might be on a page the crawler didn’t reach.</li>
+        <li><b>Grades:</b> while items are unresolved, a hospital’s grade is a range from best case to worst case, which becomes a single grade once a person resolves them.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · an answer sent to review (Adirondack Health)</p>
+<pre><span class="k">"requirement"</span>: <span class="s">"Application shows income &amp; discount tables"</span>,
+<span class="k">"ai_answer"</span>: <span class="s">"yes"</span>,  <span class="k">"confidence"</span>: <span class="s">"high"</span>,
+<span class="k">"evidence"</span>: [{ <span class="k">"doc"</span>: <span class="s">"D2"</span>, <span class="k">"quote"</span>: <span class="s">"Federal Poverty Levels (2026)"</span> }],
+<span class="k">"reason"</span>: <span class="s">"AI said 'yes' but gave no verifiable quote (its quotes were too short to count as evidence, e.g. a heading)"</span></pre>
+        <p class="ex-note">A confident “yes” still isn’t written without proof: a heading isn’t evidence, so a CSS staff member decides.</p>
+      </div>
+
+      <h4>Step 4: Staff review and the public dashboard</h4>
+      <ul>
+        <li><b>Staff:</b> CSS staff settle flagged items, correct any answer, and decide when results go public, all from a private tab with no coding. Every decision is logged.</li>
+        <li><b>Public:</b> a searchable dashboard and statewide map, with plain-language grades and a Spanish option.</li>
+        <li><b>Monthly:</b> a GitHub Action re-checks every site on the 1st of the month; unchanged sites are skipped and staff decisions are kept. A full check costs about $3.64.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · A.O. Fox Memorial Hospital on the dashboard</p>
+<pre><span class="k">"grade"</span>: <span class="s">"B to F"</span>,  <span class="k">"needs_review"</span>: 3,  <span class="k">"max_fpl"</span>: <span class="s">"400%"</span>,
+<span class="k">"criteria"</span>: {
+    <span class="k">"application_posted"</span>: <span class="s">"yes"</span>,
+    <span class="k">"policy_statement_posted"</span>: <span class="s">"review"</span>,
+    <span class="k">"no_immigration_barrier"</span>: <span class="s">"review"</span>,
+    <span class="k">"psa_in_summary"</span>: <span class="s">"no"</span>,
+    <span class="c">…</span>
+}</pre>
+        <img src="assets/equitylens-dashboard-map.jpg" alt="EquityLens statewide map of New York hospitals, each a dot colored by grade" loading="lazy" width="1400" height="879">
+        <img src="assets/equitylens-staff-data-health.jpg" alt="EquityLens staff view showing how each AI answer was decided" loading="lazy" width="1400" height="879" style="border-top:1px solid #e6e4df">
+      </div>
+
+      <h3>Limitations &amp; Future steps</h3>
+      <ul>
+        <li><b>Model accuracy:</b> the sprint sandbox only allowed Amazon Nova, which is less accurate than Claude, so more items go to review. Switching to Claude needs no other changes.</li>
+        <li><b>Hosting:</b> the sprint’s AWS sandbox keys expire within hours, so ongoing use needs CSS’s own AWS account or Anthropic API key.</li>
+        <li><b>Blocked sites:</b> hospitals whose sites refuse all automated access still need a person to save their documents.</li>
+        <li><b>Plain-language law text:</b> drafted from the methodology document, and should be checked by CSS before it appears publicly.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+
 
 <script>
 (() => {
@@ -561,7 +660,11 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     {t:"NYC Restaurant Health Tracker", c:"--green",
      y:"November 24, 2026 – present", img:"assets/nyc-health-tracker.mp4", poster:"assets/nyc-health-tracker-poster.jpg", alt:"Screen recording of the NYC Restaurant Health Tracker map", doc:"doc-nyc-health",
      m:["D3.js","JavaScript","HTML/CSS","Observable","Claude","GitHub Pages"],
-     d:"An interactive map of NYC restaurant inspection results by neighborhood, animated quarter by quarter from 2022, with every restaurant’s latest letter grade on the map."}
+     d:"An interactive map of NYC restaurant inspection results by neighborhood, animated quarter by quarter from 2022, with every restaurant’s latest letter grade on the map."},
+    {t:"EquityLens: Checking NY Hospitals’ Financial Assistance Compliance", c:"--blue",
+     y:"November 11 – 14, 2026 · 🏆 1st place, 2026 Columbia AI for Health Equity Design Sprint", img:"assets/equitylens-dashboard-overview.jpg", alt:"The EquityLens dashboard for 212 New York hospitals", doc:"doc-equitylens",
+     m:["Python","Playwright","Amazon Nova (AWS Bedrock)","GitHub Actions","Leaflet"],
+     d:"An AI-assisted tracker of how 212 New York hospitals comply with the state’s Hospital Financial Assistance Law, built with the Community Service Society of New York. Team: Berfin Guzel, Becca Goldrup, Seyoung Lee, Claire Pettengill and Didi Sanchez."}
   ];
   const grid = document.getElementById("projects");
   if(projects.length===1) grid.classList.add("single");
