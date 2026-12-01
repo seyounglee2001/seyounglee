@@ -7,7 +7,7 @@
 <title>Seyoung Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Outfit:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
 /* Layout: a live network map up top acts as the site's hero and nav; each colored cluster is a section, the legend is the menu, content sits below. */
 :root{
@@ -177,7 +177,10 @@ h2{font-size:17px;font-weight:500;letter-spacing:0}
 .doc-close:hover{border-color:var(--fg)}
 .doc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .doc-video{display:block;width:100%;aspect-ratio:2870/1372;background:var(--paper);border-bottom:1px solid var(--line)}
-.doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Outfit","Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:0}
+.doc-body{padding:28px clamp(20px,4vw,44px) 40px;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+.doc-body h2,.doc-body h3,.doc-lede{font-family:"Newsreader",Georgia,"Times New Roman",serif}
+.doc-body h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.01em}
+.doc-body h3{font-weight:500;font-size:20px;letter-spacing:0}
 .doc-body h2{font-size:clamp(21px,2.3vw,26px);font-weight:650;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;padding-right:8px}
 .doc-body h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
 .doc-body h4{font-size:14.5px;font-weight:600;margin:20px 0 6px}
@@ -332,13 +335,9 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
 
       <h3>Limitations &amp; Future steps</h3>
       <ul>
-        <li>Assessing ‘popularity’
-          <ul>
-            <li>Currently, popularity is assessed by Wikipedia views, but other factors should also be taken into consideration, such as Google or AI search trends.</li>
-          </ul>
-        </li>
-        <li>Build a wider database of aesthetics.</li>
-        <li>Add trends for individual clothing items, color palettes, and more.</li>
+        <li><b>Measuring popularity:</b> Popularity is currently measured only through Wikipedia page views and Google Trends. A fuller picture would also draw on social platforms like TikTok, Instagram and Pinterest, plus AI search trends.</li>
+        <li><b>More aesthetics:</b> Expand the catalog beyond the current 84.</li>
+        <li><b>Beyond aesthetics:</b> Track trends for individual clothing items, color palettes and more.</li>
       </ul>
     </div>
   </div>
