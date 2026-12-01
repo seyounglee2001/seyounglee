@@ -333,15 +333,15 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <li><b>Output:</b> <code>docs/data/catalog.json</code></li>
       </ul>
       <div class="ex">
-        <p class="ex-label">Example · Clean Girl in <code>catalog.json</code></p>
-<pre><span class="s">"Clean Girl"</span>: {
-  <span class="k">"summary"</span>: <span class="s">"Polished, minimal and dewy, with effortless basics."</span>,
-  <span class="k">"items"</span>:   [<span class="s">"slicked-back bun"</span>, <span class="s">"gold hoop earrings"</span>, <span class="s">"white tank top"</span>,
-              <span class="s">"linen trousers"</span>, <span class="s">"minimal makeup"</span>],
-  <span class="k">"colors"</span>:  [<span class="s">"Whites"</span>, <span class="s">"creams"</span>, <span class="s">"neutral tones"</span>],
-  <span class="k">"brands"</span>:  [<span class="s">"Everlane"</span>, <span class="s">"COS"</span>, <span class="s">"Muji"</span>],
-  <span class="k">"related"</span>: [<span class="s">"barbiecore"</span>, <span class="s">"mob-wife"</span>, <span class="s">"coastal-grandmother"</span>, <span class="s">"office-siren"</span>],
-  <span class="k">"wiki_title"</span>: <span class="s">"Clean_girl_aesthetic"</span>
+        <p class="ex-label">Example · Whimsigoth in <code>catalog.json</code></p>
+<pre><span class="s">"Whimsigoth"</span>: {
+  <span class="k">"summary"</span>: <span class="s">"90s mystical goth: celestial prints, velvet and witchy softness."</span>,
+  <span class="k">"items"</span>:   [<span class="s">"velvet maxi dress"</span>, <span class="s">"crushed velvet top"</span>, <span class="s">"celestial-print scarf"</span>,
+              <span class="s">"crystal pendant"</span>, <span class="s">"lace-up boots"</span>, <span class="s">"sheer duster"</span>],
+  <span class="k">"colors"</span>:  [<span class="s">"Deep blues and oranges"</span>, <span class="s">"bits of black/purple"</span>],
+  <span class="k">"motifs"</span>:  [<span class="s">"Warm colors"</span>, <span class="s">"supernatural beings"</span>],
+  <span class="k">"related"</span>: [<span class="s">"cottagecore"</span>, <span class="s">"goth"</span>, <span class="s">"hippie"</span>],
+  <span class="k">"wiki_title"</span>: null   <span class="c"># no Wikipedia article, so it uses Google Trends</span>
 }</pre>
       </div>
       <h4>Step 2: Pulling popularity data</h4>
@@ -351,21 +351,21 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <li><b>Output:</b> one monthly history per aesthetic in <code>docs/data/trends/</code></li>
       </ul>
       <div class="ex">
-        <p class="ex-label">Example · Clean Girl, monthly Wikipedia page views</p>
+        <p class="ex-label">Example · Whimsigoth, monthly Google search interest</p>
         <table>
-          <thead><tr><th>Month</th><th class="n">Page views</th></tr></thead>
+          <thead><tr><th>Month</th><th class="n">Search interest</th></tr></thead>
           <tbody>
-            <tr><td>Mar 2026</td><td class="n">988</td></tr>
-            <tr><td>Apr 2026</td><td class="n">1,688</td></tr>
-            <tr><td>May 2026</td><td class="n">1,281</td></tr>
-            <tr><td>Jun 2026</td><td class="n">1,274</td></tr>
-            <tr><td>Jul 2026</td><td class="n">1,465</td></tr>
-            <tr><td>Aug 2026</td><td class="n">1,715</td></tr>
-            <tr><td>Sep 2026</td><td class="n">2,189</td></tr>
-            <tr class="peak"><td>Oct 2026</td><td class="n">3,675</td></tr>
+            <tr><td>Apr 2026</td><td class="n">7</td></tr>
+            <tr><td>May 2026</td><td class="n">7</td></tr>
+            <tr><td>Jun 2026</td><td class="n">7</td></tr>
+            <tr><td>Jul 2026</td><td class="n">5</td></tr>
+            <tr><td>Aug 2026</td><td class="n">7</td></tr>
+            <tr><td>Sep 2026</td><td class="n">11</td></tr>
+            <tr><td>Oct 2026</td><td class="n">11</td></tr>
+            <tr><td>Nov 2026</td><td class="n">9</td></tr>
           </tbody>
         </table>
-        <p class="ex-note">Source: the <code>Clean_girl_aesthetic</code> article, saved to <code>docs/data/trends/clean-girl.json</code>. October 2026 is its all-time high.</p>
+        <p class="ex-note">Downloaded in <code>batch_02.csv</code> alongside poetcore, light academia and blokecore, with “dark academia” as the anchor. After rescaling, 100 = dark academia’s peak, so Whimsigoth tops out at 11 (February 2026).</p>
       </div>
       <h4>Step 3: Forecasting and labeling</h4>
       <ul>
@@ -375,7 +375,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
         <li><b>Output:</b> forecasts added to each trend file, plus <code>docs/data/summary.json</code></li>
       </ul>
       <div class="ex ex-split">
-        <p class="ex-label">Example · the forecast code, and its output for Clean Girl</p>
+        <p class="ex-label">Example · the forecast code, and its output for Whimsigoth</p>
 <pre><span class="c"># forecast.py</span>
 <span class="k">def</span> fit_ets(values, start, h, season):
     df = pd.DataFrame({<span class="s">"unique_id"</span>: <span class="s">"s"</span>,
@@ -384,21 +384,22 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
     sf = StatsForecast(models=[AutoETS(season_length=season, alias=<span class="s">"ets"</span>)], freq=<span class="s">"MS"</span>)
     fc = sf.forecast(df=df, h=h, level=[<span class="s">80</span>])    <span class="c"># 12 months ahead, 80% range</span>
     <span class="k">return</span> fc[<span class="s">"ets"</span>], fc[<span class="s">"ets-lo-80"</span>], fc[<span class="s">"ets-hi-80"</span>]</pre>
-<pre><span class="c"># docs/data/trends/clean-girl.json</span>
-<span class="k">"model"</span>:  <span class="s">"ETS (season=1)"</span>,
+<pre><span class="c"># docs/data/trends/whimsigoth.json</span>
+<span class="k">"model"</span>:  <span class="s">"ETS (season=12)"</span>,   <span class="c"># 11 years of data, so yearly seasonality</span>
 <span class="k">"status"</span>: <span class="s">"rising"</span>,
+<span class="k">"metrics"</span>: {<span class="k">"yoy_growth"</span>: 0.613, <span class="k">"forecast_growth"</span>: 0.39, <span class="k">"backtest_skill"</span>: 0.101},
 <span class="k">"forecast"</span>: [
-  {<span class="k">"date"</span>: <span class="s">"2026-11"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 3089.64, <span class="k">"hi"</span>: 4260.06},
-  {<span class="k">"date"</span>: <span class="s">"2026-12"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 2847.28, <span class="k">"hi"</span>: 4502.43},
+  {<span class="k">"date"</span>: <span class="s">"2026-12"</span>, <span class="k">"value"</span>: 9.28,  <span class="k">"lo"</span>: 8.21, <span class="k">"hi"</span>: 10.34},
+  {<span class="k">"date"</span>: <span class="s">"2027-01"</span>, <span class="k">"value"</span>: 9.48,  <span class="k">"lo"</span>: 8.38, <span class="k">"hi"</span>: 10.59},
   <span class="c">…</span>
-  {<span class="k">"date"</span>: <span class="s">"2027-10"</span>, <span class="k">"value"</span>: 3674.85, <span class="k">"lo"</span>: 1647.80, <span class="k">"hi"</span>: 5701.90}
+  {<span class="k">"date"</span>: <span class="s">"2027-11"</span>, <span class="k">"value"</span>: 11.57, <span class="k">"lo"</span>: 9.94, <span class="k">"hi"</span>: 13.21}
 ]</pre>
       </div>
       <h4>Step 4: Building the site</h4>
       <p>A static site in <code>docs/</code> reads the JSON files and shows a search page (by aesthetic, clothing piece or brand), an aesthetic page with its chart, forecast, key pieces and palette, an A-to-Z list filterable by status, and an About page.</p>
       <div class="ex">
-        <p class="ex-label">Example · the Clean Girl page on the live site</p>
-        <img src="assets/clean-girl-forecast.jpg" alt="Trend Tracker chart for Clean Girl: monthly Wikipedia views rising sharply through October 2026, then a flat dashed forecast line with a widening shaded range through 2027" loading="lazy" width="1400" height="958">
+        <p class="ex-label">Example · the Whimsigoth page on the live site</p>
+        <img src="assets/whimsigoth-forecast.jpg" alt="Trend Tracker chart for Whimsigoth: Google search interest near zero until 2022, climbing to peaks of 11 in 2026, with a dashed forecast line rising through 2027 inside a shaded range" loading="lazy" width="1400" height="1023">
       </div>
 
       <h3>Limitations &amp; Future steps</h3>
