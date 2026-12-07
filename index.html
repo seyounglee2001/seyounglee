@@ -655,6 +655,130 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
 </dialog>
 
 
+<dialog class="doc" id="doc-sched-opt" aria-labelledby="doc-so-title">
+  <button class="doc-close" type="button" aria-label="Close" data-close>&times;</button>
+  <div class="doc-scroll">
+    <img class="doc-video" style="aspect-ratio:1600/840" src="assets/sched-opt-map.jpg" alt="Dashboard map of the United States, each state shaded by the share of its forecast appointment demand that the plan serves">
+    <div class="doc-body">
+      <h2 id="doc-so-title">Licensing &amp; Physician Scheduling Optimization</h2>
+      <div class="doc-meta">
+        <div><b>Live site:</b> <a href="https://seyounglee2001.github.io/MinimizingTimetoNextDoctorAppointment/" target="_blank" rel="noopener">seyounglee2001.github.io/MinimizingTimetoNextDoctorAppointment ↗</a></div>
+        <div><b>Code:</b> <a href="https://github.com/seyounglee2001/MinimizingTimetoNextDoctorAppointment" target="_blank" rel="noopener">github.com/seyounglee2001/MinimizingTimetoNextDoctorAppointment ↗</a></div>
+        <div><b>Timeline:</b> August 28 – December 18, 2026</div>
+        <div><b>Tech stack:</b> Python (pandas, NumPy) · Logistic regression &amp; linear-trend forecasting · Gurobi (mixed-integer linear programming) · JavaScript/HTML/CSS · Chart.js · GitHub Pages · Claude</div>
+        <div><b>Contributors:</b> Kexin Wang · Zihan Yang · Alexandre Andre</div>
+      </div>
+      <p class="doc-lede">An optimization model that decides which physician–state licenses a virtual-first healthcare platform should buy and how to reshape physician schedules so appointments are available when patients want them.</p>
+      <div class="ex">
+        <p class="ex-label">Note · Fake data</p>
+        <p class="ex-note" style="border-top:0">Every number, physician, schedule and cost shown here and on the live dashboard comes from synthetic (fabricated) model outputs created for demonstration. Physicians appear only as P1–P10.</p>
+      </div>
+
+      <h3>Purpose</h3>
+      <p>A physician can see a patient only if they are licensed in the patient’s state <i>and</i> have an open slot when the patient wants one. The platform had enough physician hours in total, but they didn’t match demand: weekday mornings sold out while other hours went unused, and some states had too few licensed physicians. The model answers two questions:</p>
+      <ul>
+        <li><b>Licensing:</b> which physician–state licenses should be bought next to maximize revenue adjusted for patient waiting time, while keeping every physician at least 85% utilized?</li>
+        <li><b>Scheduling:</b> how should existing schedules be shifted, or supplemented with paid extra slots, to match when patients want appointments?</li>
+      </ul>
+
+      <h3>Process</h3>
+      <h4>Step 1: Reconstructing demand</h4>
+      <ul>
+        <li><b>Data:</b> ten datasets covering patient shopping activity (appointment-list views, Time to Next Appointment events, landing-page visits, identity matches), bookings, advertising (state ad targeting and campaign clicks), license costs, and physician shifts and licenses.</li>
+        <li><b>Sessions:</b> views were grouped into shopping sessions per user and state, with a new session after 30 minutes of inactivity. The first wait-time view in each session counts as one patient arrival.</li>
+        <li><b>Adjustment:</b> arrivals were scaled to full advertising exposure (assuming 20% organic traffic), then multiplied by the booking probability at zero wait from a logistic regression of booking on displayed wait time.</li>
+      </ul>
+
+      <h4>Step 2: Forecasting where and when demand arrives</h4>
+      <ul>
+        <li><b>Model choice:</b> a twelve-week linear trend beat a four-week average on six held-out weeks (19.5% vs 23.5% weighted absolute percentage error).</li>
+        <li><b>Scenarios:</b> the forecast is the central case (P50). The 10th and 90th percentiles of past forecast errors give a low (P10) and high (P90) case.</li>
+        <li><b>Hourly demand:</b> each state’s weekly forecast was spread over the 168 hours of the week using its historical pattern, then converted to Pacific Time.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · Forecast scenarios for the target week</p>
+        <table>
+          <tr><th>Case</th><th class="n">Forecast visits</th><th class="n">Served by plan</th><th class="n">Share served</th></tr>
+          <tr><td>P10 (low)</td><td class="n">895</td><td class="n">880</td><td class="n">98.3%</td></tr>
+          <tr class="peak"><td>P50 (central)</td><td class="n">1,196</td><td class="n">1,154</td><td class="n">96.5%</td></tr>
+          <tr><td>P90 (high)</td><td class="n">1,522</td><td class="n">1,328</td><td class="n">87.3%</td></tr>
+        </table>
+      </div>
+
+      <h4>Step 3: Building baseline capacity</h4>
+      <ul>
+        <li><b>Baseline:</b> the most recent historical week with the largest physician roster, with overlapping shifts merged so time isn’t double-counted.</li>
+        <li><b>Slots:</b> available minutes per physician-hour divided by 15 and rounded down, giving 1,287 fifteen-minute slots across 10 physicians.</li>
+      </ul>
+
+      <h4>Step 4: The optimization model</h4>
+      <ul>
+        <li><b>Type:</b> a mixed-integer linear program solved with Gurobi, using two objectives in priority order.</li>
+        <li><b>Primary objective:</b> maximize wait-adjusted revenue: $80 per served visit minus $10 for each hour the patient waits, up to three hours.</li>
+        <li><b>Secondary objective:</b> keeping that revenue, minimize implementation cost: the full license price, $25 per added slot, and $1 per moved slot.</li>
+        <li><b>Decision variables:</b> which licenses to buy, how many regular and added slots each physician works each hour, and which physician serves each state’s demand in each hour after a 0–3 hour wait.</li>
+        <li><b>Key constraints:</b>
+          <ul>
+            <li>A physician serves a state only with an existing or purchased license.</li>
+            <li>Each hour holds at most 4 slots, and only in hours the physician has historically worked.</li>
+            <li>Physicians keep the same number of regular weekly slots; at most 129 slots may move and 41 may be added.</li>
+            <li>New licenses stay within a budget of five times the median license cost.</li>
+            <li>In the final plan, every physician is at least 85% booked.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · Objectives</p>
+<pre><span class="c"># 1) maximize wait-adjusted revenue</span>
+<span class="k">max</span>  Σ (80 − 10·k) · y[d,s,t,k]      <span class="c"># k = hours waited (0–3)</span>
+
+<span class="c"># 2) then, holding (1) fixed, minimize implementation cost</span>
+<span class="k">min</span>  Σ license_cost[s] · x[d,s]  +  25 · Σ g[d,h]  +  ½ · Σ |Δ[d,h]|</pre>
+      </div>
+
+      <h4>Step 5: Running the scenarios</h4>
+      <ul>
+        <li><b>Five scenarios</b> under central demand: today’s baseline, each lever alone (licenses, moving slots, adding slots) and an integrated plan with all three plus the 85% utilization rule.</li>
+        <li><b>Sensitivity:</b> the integrated plan re-solved under low and high demand and with capacity scaled to 0.8×, 1.0× and 1.2×.</li>
+        <li><b>License test:</b> each selected license was removed in turn and the model re-solved to measure what it actually adds.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · Scenario results (central demand)</p>
+        <table>
+          <tr><th>Scenario</th><th class="n">Visits served</th><th class="n">Share served</th><th class="n">Wait-adjusted revenue</th></tr>
+          <tr><td>Baseline</td><td class="n">1,073</td><td class="n">89.7%</td><td class="n">$80,760</td></tr>
+          <tr><td>Licensing only</td><td class="n">1,082</td><td class="n">90.5%</td><td class="n">$81,140</td></tr>
+          <tr><td>Added capacity only</td><td class="n">1,111</td><td class="n">92.9%</td><td class="n">$83,960</td></tr>
+          <tr><td>Moving slots only</td><td class="n">1,151</td><td class="n">96.2%</td><td class="n">$88,450</td></tr>
+          <tr class="peak"><td>Integrated</td><td class="n">1,154</td><td class="n">96.5%</td><td class="n">$88,850</td></tr>
+        </table>
+        <p class="ex-note">Moving existing slots does almost all the work. The single license the plan selects (New Mexico, $1,500) showed no loss of visits or revenue when removed, so it should be reviewed before purchase.</p>
+      </div>
+
+      <h4>Step 6: Outputs and the dashboard</h4>
+      <ul>
+        <li><b>Outputs:</b> CSV files for each scenario, state, license decision, slot move and added slot, plus a minute-by-minute recommended schedule.</li>
+        <li><b>Dashboard:</b> a static GitHub Pages site with a state map of demand met, a license grid, previous vs recommended schedules, sensitivity runs and the model write-up.</li>
+      </ul>
+      <div class="ex">
+        <p class="ex-label">Example · One slot move from the plan</p>
+<pre><span class="k">"physician"</span>: <span class="s">"P1"</span>,  <span class="k">"from"</span>: <span class="s">"Wednesday 13:00"</span>,  <span class="k">"to"</span>: <span class="s">"Monday 10:00"</span>,  <span class="k">"moved_slots"</span>: 2
+<span class="c"># in the new Monday hour, P1 sees 2 patients from Arizona and 2 from Florida</span></pre>
+        <img src="assets/sched-opt-schedule.jpg" alt="Heatmaps of the previous and recommended physician schedules by hour of the week, with cut hours outlined in red and added hours outlined in green" loading="lazy" width="1600" height="924">
+        <img src="assets/sched-opt-capacity.jpg" alt="Line chart of appointment capacity by hour, previous schedule versus recommended schedule" loading="lazy" width="1600" height="496" style="border-top:1px solid #e6e4df">
+      </div>
+
+      <h3>Limitations &amp; Future steps</h3>
+      <ul>
+        <li><b>One-week horizon:</b> the model plans a single week, so it can’t capture a license’s value over many months. A rolling multi-week model would help.</li>
+        <li><b>Uncertain demand:</b> demand is reconstructed from activity plus assumptions about advertising and booking behavior, so forecast errors should be tracked as new weeks arrive.</li>
+        <li><b>Slots vs shifts:</b> the model moves 15-minute slots, while physicians work shifts; changes need to be confirmed against real availability, shift length and breaks.</li>
+        <li><b>Runtime:</b> each cycle needs fresh data and a full re-run, early enough to confirm hours with physicians before schedules are published.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
 
 <script>
 (() => {
@@ -672,7 +796,11 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     {t:"EquityLens: Checking NY Hospitals’ Financial Assistance Compliance", c:"--blue",
      y:"November 11 – 14, 2026 · 🏆 1st place, 2026 Columbia AI for Health Equity Design Sprint", img:"assets/equitylens-map.jpg", alt:"EquityLens map of New York hospitals, each a dot colored by its financial assistance grade", doc:"doc-equitylens",
      m:["Python","Playwright","Amazon Nova (AWS Bedrock)","GitHub Actions","Leaflet"],
-     d:"An AI-assisted tracker of how 212 New York hospitals comply with the state’s Hospital Financial Assistance Law, built with the Community Service Society of New York. Team: Berfin Guzel, Becca Goldrup, Seyoung Lee, Claire Pettengill and Didi Sanchez."}
+     d:"An AI-assisted tracker of how 212 New York hospitals comply with the state’s Hospital Financial Assistance Law, built with the Community Service Society of New York. Team: Berfin Guzel, Becca Goldrup, Seyoung Lee, Claire Pettengill and Didi Sanchez."},
+    {t:"Licensing & Physician Scheduling Optimization", c:"--orange",
+     y:"August 28 – December 18, 2026", img:"assets/sched-opt-map.jpg", alt:"Dashboard map of US states shaded by the share of appointment demand served", doc:"doc-sched-opt",
+     m:["Python","Gurobi (MILP)","Forecasting","JavaScript/HTML/CSS","Chart.js","GitHub Pages"],
+     d:"A mixed-integer optimization model that decides which physician–state licenses to buy and how to shift physician schedules to match when patients book, with an interactive dashboard. Built on synthetic data. Team: Kexin Wang, Zihan Yang and Alexandre Andre."}
   ];
   const grid = document.getElementById("projects");
   if(projects.length===1) grid.classList.add("single");
