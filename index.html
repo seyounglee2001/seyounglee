@@ -41,15 +41,16 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
 
 /* ---------- top: intro + network ---------- */
-.top{padding-top:clamp(28px,6vh,72px)}
+.top{padding-top:clamp(20px,4vh,48px);width:100vw;margin-left:calc(50% - 50vw)}
 .hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86%);padding:56px 64px;text-align:center;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.97) 62%,rgba(255,255,255,.85) 80%,rgba(255,255,255,0));animation:heroIn 1.6s ease-out both}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(32px,3.3vw,44px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(23px,2.3vw,29px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:17.5px;line-height:1.4;max-width:42ch;margin:16px auto 0}
+.intro{font-size:20px;line-height:1.4;max-width:40ch;margin:16px auto 0}
+.pfp{display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:450}
 
-.map{position:relative;height:clamp(520px,50vw,660px);border:1.5px solid #f8b9a2;border-radius:4px;background:#fff;overflow:hidden}
+.map{position:relative;height:clamp(560px,78vh,820px);border-block:1.5px solid #f8b9a2;background:#fff;overflow:hidden}
 .stage{position:absolute;inset:0}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
 .map canvas.hot{cursor:pointer}
@@ -57,7 +58,7 @@ a{color:inherit}
 .coords{position:absolute;right:12px;top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;letter-spacing:.02em}
 
 
-@media (max-width:640px){.hero{width:92%;padding:36px 22px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:16px}}
+@media (max-width:640px){.hero{width:92%;padding:36px 22px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:17px}.pfp{width:60px;height:60px}}
 
 /* ---------- section tabs ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -182,6 +183,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
       <div class="coords" id="coords" aria-hidden="true"></div>
     </div>
     <div class="hero">
+      <img class="pfp" src="assets/profile.webp" alt="Memoji of Seyoung" width="72" height="72">
       <h1 class="name">Hi! I’m Seyoung:</h1>
       <p class="tagline">I’m drawn to maps, lines on trees, and connecting edges.</p>
       <p class="intro">My work brings together ML fundamentals, reliable database design, and <strong class="hl">intuitive data visualizations</strong> to build meaningful products and insights grounded in real data.</p>
@@ -199,7 +201,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
     <article class="page" id="page-about">
       <h1 class="ptitle"><i style="background:var(--blue)"></i>About &amp; Contact</h1>
 
-      <p class="about-text">Currently pursuing an M.S. in Data Science at Columbia, previously in healthcare as a BI Analyst. My aim is to bring <strong class="hl">tenderness</strong> and <strong class="hl">attention to detail</strong> to everything I create, balanced with thoughtful design that inspires lasting change. When I’m not burning through tokens, I’m usually out and about at an art cafe, or with my puppy Junie!</p>
+      <p class="about-text">Currently pursuing a M.S. in Data Science at Columbia, previously in healthcare as a BI Analyst. My aim is to bring a <strong class="hl">tenderness</strong> and an <strong class="hl">attention to detail</strong> to everything I create, balanced with thoughtful design that inspires lasting change. When I’m not burning through tokens, I’m usually out and about at an art cafe, or with my puppy Junie!</p>
 
       <div class="contact" id="contact">
         <h2>Always looking to connect; please don’t hesitate to reach out!</h2>
@@ -792,6 +794,17 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     const sc = ws>.86 ? .86/ws : 1;
     p.x = p.bx+wx*sc; p.y = p.by+wy*sc; p.w = ws;
   }
+  // clicks push the grid outward and swell nearby dots
+  const clicks = [];
+  function ripple(p, t){
+    let wx=0, wy=0, c=0;
+    for(const k of clicks){ const a=t-k.t; if(a<0||a>1.6) continue;
+      const sg=(.05+.22*a)*M, amp=(a<.12 ? -.35*a/.12 : 1.1*Math.exp(-(a-.12)*2.6));   // brief press in, then spread
+      const dx=p.x-k.x, dy=p.y-k.y, d2=dx*dx+dy*dy, g=Math.exp(-d2/(2*sg*sg));
+      const d=Math.sqrt(d2)||1, push=amp*g*sg*.55;
+      wx+=dx/d*push; wy+=dy/d*push; c+=g*Math.exp(-a*2.2); }
+    p.x+=wx; p.y+=wy; p.c=c;
+  }
   const secPos = s => W<640 ? [s.mx*W, s.my*H] : [s.x*W, s.y*H];
 
   function draw(ts){
@@ -807,7 +820,8 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     const A = sections.map((s,i)=>{ const [x,y]=secPos(s); const sg=.15*M*(1+.15*s.hov);
       return {x, y, s2:2*sg*sg, k:s.s*form*(1+.35*s.hov)*(reduce?1:1+.05*Math.sin(t*.8+i*2.1))}; });
     const ms=.13*M; A.push({x:mouse.x, y:mouse.y, s2:2*ms*ms, k:mouse.k*prog(age,1,2)});
-    pts.forEach(p=>warp(p,A));
+    while(clicks.length && t-clicks[0].t>1.6) clicks.shift();
+    pts.forEach(p=>{ warp(p,A); ripple(p,t); });
 
     ctx.clearRect(0,0,W,H);
     const fg=colors["--fg"];
@@ -835,9 +849,15 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     ctx.lineWidth=1;
     pts.forEach(p=>{ const a=reduce?1:prog(age,p.born,p.born+.9); if(a<=0) return; const e=ease(a);
       const pop = a<1 ? 1+.5*Math.sin(a*Math.PI) : 1;
-      const r = sp*(.05+.4*p.f)*(1-clamp(p.w*1.05,0,.92))*e*pop;
-      ctx.fillStyle=hex2rgba(fg,.85*e); ctx.beginPath(); ctx.arc(p.x,p.y,1.15,0,6.283); ctx.fill();
+      const r = sp*(.05+.4*p.f)*(1-clamp(p.w*1.05,0,.92))*e*pop*(1+1.4*(p.c||0)) + sp*.25*(p.c||0);
+      ctx.fillStyle=hex2rgba(fg,.85*e); ctx.beginPath(); ctx.arc(p.x,p.y,1.15+2*(p.c||0),0,6.283); ctx.fill();
       if(r>2.2){ ctx.strokeStyle=hex2rgba(fg,.85*e); ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.283); ctx.stroke(); } });
+
+    clicks.forEach(k=>{ const a=t-k.t; if(a<0) return; const al=Math.max(0,1-a/1.1);
+      ctx.strokeStyle=hex2rgba(colors[k.col]||colors["--orange"],.8*al); ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(k.x,k.y,6+a*.45*M,0,6.283); ctx.stroke();
+      ctx.strokeStyle=hex2rgba(colors[k.col]||colors["--orange"],.45*al); ctx.beginPath(); ctx.arc(k.x,k.y,4+a*.28*M,0,6.283); ctx.stroke();
+      if(a<.35){ ctx.fillStyle=hex2rgba(colors[k.col]||colors["--orange"],1-a/.35); ctx.beginPath(); ctx.arc(k.x,k.y,6*(1-a/.35)+2,0,6.283); ctx.fill(); } });
 
     // 5. section attractors and labels
     const lA = prog(age,3.2,4.4);
@@ -879,8 +899,9 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
   cv.addEventListener("pointermove", onMove);
   cv.addEventListener("pointerdown", onMove);
   cv.addEventListener("pointerleave",()=>{ mouse.on=false; hover=-1; tip.hidden=true; coords.textContent=""; cv.classList.remove("hot"); redraw(); });
-  cv.addEventListener("click", e=>{ const r=cv.getBoundingClientRect(); const i=sectionAt(e.clientX-r.left,e.clientY-r.top);
-    if(i>=0){ location.hash = sections[i].page; document.querySelector(".tabs").scrollIntoView({behavior:reduce?"auto":"smooth"}); } });
+  cv.addEventListener("click", e=>{ const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, i=sectionAt(x,y);
+    if(!reduce){ const [cx,cy] = i>=0 ? secPos(sections[i]) : [x,y]; clicks.push({x:cx, y:cy, t:performance.now()/1000, col:i>=0?sections[i].k:"--orange"}); }
+    if(i>=0) setTimeout(()=>{ location.hash = sections[i].page; document.querySelector(".tabs").scrollIntoView({behavior:reduce?"auto":"smooth"}); }, reduce?0:550); });
 
   // ---------- routing ----------
   function route(){
