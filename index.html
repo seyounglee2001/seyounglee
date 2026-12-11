@@ -861,10 +861,10 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
 
     // solid white under the intro text, then a long, gradual fade into the graph (labels stay on top)
     const hr=hero.getBoundingClientRect(), cr=cv.getBoundingClientRect();
-    if(hr.width){ const hx=hr.left-cr.left+hr.width/2, hy=hr.top-cr.top+hr.height/2, rx=hr.width/2+(W<640?60:300), ry=hr.height/2+(W<640?120:210);
+    if(hr.width){ const hx=hr.left-cr.left+hr.width/2, hy=hr.top-cr.top+hr.height/2, rx=hr.width/2+(W<640?40:130), ry=hr.height/2+(W<640?70:100);
       ctx.save(); ctx.translate(hx,hy); ctx.scale(1,ry/rx);
       const g=ctx.createRadialGradient(0,0,0,0,0,rx);
-      [[0,1],[.66,1],[.74,.88],[.82,.62],[.9,.32],[.96,.1],[1,0]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
+      [[0,1],[.74,1],[.8,.85],[.87,.55],[.93,.25],[.98,.06],[1,0]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,rx,0,6.283); ctx.fill(); ctx.restore(); }
 
     // 5. section attractors and labels
