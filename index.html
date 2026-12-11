@@ -42,11 +42,11 @@ a{color:inherit}
 
 /* ---------- top: intro + network ---------- */
 .top{padding-top:clamp(20px,4vh,48px);width:100vw;margin-left:calc(50% - 50vw)}
-.hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,84%);padding:30px 36px;text-align:center;pointer-events:none;background:#fff;border-radius:28px;box-shadow:0 0 30px 26px #fff;animation:heroIn 1.6s ease-out both}
+.hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,84%);padding:30px 36px;text-align:center;pointer-events:none;isolation:isolate;animation:heroIn 1.6s ease-out both}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
-.hero .name{font-size:clamp(32px,3.3vw,44px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
-.hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(23px,2.3vw,29px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:20px;font-weight:600;line-height:1.4;max-width:40ch;margin:16px auto 0}
+.hero .name{font-size:clamp(28px,2.8vw,38px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
+.hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(20px,1.95vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
+.intro{font-size:20px;line-height:1.4;max-width:40ch;margin:16px auto 0}
 .pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:inherit}
 
@@ -58,7 +58,7 @@ a{color:inherit}
 .coords{position:absolute;right:12px;top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;letter-spacing:.02em}
 
 
-@media (max-width:640px){.hero{width:88%;padding:22px 16px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:17px}.pfp{width:76px;height:76px}}
+@media (max-width:640px){.hero{width:88%;padding:22px 16px}.hero .name{font-size:27px}.hero .tagline{font-size:19px}.intro{font-size:17px}.pfp{width:76px;height:76px}}
 
 /* ---------- section tabs ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -764,7 +764,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
   // where the big circles gather (x, y, spread, strength), in 0–1 units
   const blobs = [[.13,.86,.20,1],[.34,.72,.12,.75],[.09,.20,.10,.7],[.50,.95,.09,.5],[.88,.48,.10,.45],[.46,.13,.08,.5],[.84,.90,.09,.55]];
 
-  const cv = document.getElementById("net"), ctx = cv.getContext("2d"), tip = document.getElementById("tip"), coords = document.getElementById("coords");
+  const hero = document.querySelector(".hero"), cv = document.getElementById("net"), ctx = cv.getContext("2d"), tip = document.getElementById("tip"), coords = document.getElementById("coords");
   let W=0, H=0, M=1, sp=30, cols=0, rows=0, pts=[], colors={}, page="projects", hover=-1;
   let t0=null, lastT=0;
   const mouse = {x:0, y:0, tx:0, ty:0, k:0, on:false};
@@ -858,6 +858,14 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       ctx.beginPath(); ctx.arc(k.x,k.y,6+a*.45*M,0,6.283); ctx.stroke();
       ctx.strokeStyle=hex2rgba(colors[k.col]||colors["--orange"],.45*al); ctx.beginPath(); ctx.arc(k.x,k.y,4+a*.28*M,0,6.283); ctx.stroke();
       if(a<.35){ ctx.fillStyle=hex2rgba(colors[k.col]||colors["--orange"],1-a/.35); ctx.beginPath(); ctx.arc(k.x,k.y,6*(1-a/.35)+2,0,6.283); ctx.fill(); } });
+
+    // solid white under the intro text, then a long, gradual fade into the graph (labels stay on top)
+    const hr=hero.getBoundingClientRect(), cr=cv.getBoundingClientRect();
+    if(hr.width){ const hx=hr.left-cr.left+hr.width/2, hy=hr.top-cr.top+hr.height/2, rx=hr.width/2+(W<640?60:300), ry=hr.height/2+(W<640?120:210);
+      ctx.save(); ctx.translate(hx,hy); ctx.scale(1,ry/rx);
+      const g=ctx.createRadialGradient(0,0,0,0,0,rx);
+      [[0,1],[.66,1],[.74,.88],[.82,.62],[.9,.32],[.96,.1],[1,0]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,rx,0,6.283); ctx.fill(); ctx.restore(); }
 
     // 5. section attractors and labels
     const lA = prog(age,3.2,4.4);
