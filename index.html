@@ -42,13 +42,13 @@ a{color:inherit}
 
 /* ---------- top: intro + network ---------- */
 .top{padding-top:clamp(20px,4vh,48px);width:100vw;margin-left:calc(50% - 50vw)}
-.hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86%);padding:56px 64px;text-align:center;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.97) 62%,rgba(255,255,255,.85) 80%,rgba(255,255,255,0));animation:heroIn 1.6s ease-out both}
+.hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,84%);padding:30px 36px;text-align:center;pointer-events:none;background:#fff;border-radius:28px;box-shadow:0 0 30px 26px #fff;animation:heroIn 1.6s ease-out both}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(32px,3.3vw,44px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(23px,2.3vw,29px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:20px;line-height:1.4;max-width:40ch;margin:16px auto 0}
-.pfp{display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
-.intro strong{font-weight:450}
+.intro{font-size:20px;font-weight:600;line-height:1.4;max-width:40ch;margin:16px auto 0}
+.pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
+.intro strong{font-weight:inherit}
 
 .map{position:relative;height:clamp(560px,78vh,820px);border-block:1.5px solid #f8b9a2;background:#fff;overflow:hidden}
 .stage{position:absolute;inset:0}
@@ -58,7 +58,7 @@ a{color:inherit}
 .coords{position:absolute;right:12px;top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;letter-spacing:.02em}
 
 
-@media (max-width:640px){.hero{width:92%;padding:36px 22px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:17px}.pfp{width:60px;height:60px}}
+@media (max-width:640px){.hero{width:88%;padding:22px 16px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:17px}.pfp{width:76px;height:76px}}
 
 /* ---------- section tabs ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
       <div class="coords" id="coords" aria-hidden="true"></div>
     </div>
     <div class="hero">
-      <img class="pfp" src="assets/profile.webp" alt="Memoji of Seyoung" width="72" height="72">
+      <img class="pfp" src="assets/profile.webp" alt="Memoji of Seyoung" width="96" height="96">
       <h1 class="name">Hi! I’m Seyoung:</h1>
       <p class="tagline">I’m drawn to maps, lines on trees, and connecting edges.</p>
       <p class="intro">My work brings together ML fundamentals, reliable database design, and <strong class="hl">intuitive data visualizations</strong> to build meaningful products and insights grounded in real data.</p>
