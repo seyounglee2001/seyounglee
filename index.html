@@ -41,16 +41,15 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
 
 /* ---------- top: intro + network ---------- */
-.top{display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:48px;align-items:center;padding-top:clamp(48px,9vh,110px)}
-.hero{min-width:0;display:flex;flex-direction:column}
-.hero .name{font-size:clamp(32px,3.3vw,44px);line-height:1;font-weight:700;font-style:italic;letter-spacing:-.015em}
+.top{padding-top:clamp(28px,6vh,72px)}
+.hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86%);padding:56px 64px;text-align:center;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.97) 62%,rgba(255,255,255,.85) 80%,rgba(255,255,255,0));animation:heroIn 1.6s ease-out both}
+@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.hero .name{font-size:clamp(32px,3.3vw,44px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(23px,2.3vw,29px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:17.5px;line-height:1.4;max-width:44ch;margin:18px 0 0}
-.intro + .intro{margin-top:18px}
+.intro{font-size:17.5px;line-height:1.4;max-width:42ch;margin:16px auto 0}
 .intro strong{font-weight:450}
-.hint{margin:20px 0 0;font-size:15px;line-height:1.3;font-style:italic;color:var(--muted)}
 
-.map{position:relative;height:clamp(440px,45vw,590px);border:1.5px solid var(--orange);border-radius:4px;background:#fff;overflow:hidden}
+.map{position:relative;height:clamp(520px,50vw,660px);border:1.5px solid #f8b9a2;border-radius:4px;background:#fff;overflow:hidden}
 .stage{position:absolute;inset:0}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
 .map canvas.hot{cursor:pointer}
@@ -58,7 +57,7 @@ a{color:inherit}
 .coords{position:absolute;right:12px;top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;letter-spacing:.02em}
 
 
-@media (max-width:900px){.top{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.hero{width:92%;padding:36px 22px}.hero .name{font-size:30px}.hero .tagline{font-size:21px}.intro{font-size:16px}}
 
 /* ---------- section tabs ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -167,8 +166,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 .toast.show{opacity:1}
 
 @media (max-width:720px){
-  .map{height:auto;display:flex;flex-direction:column}
-  .stage{position:relative;inset:auto;height:400px}
+  .map{height:600px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -177,19 +175,16 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 <body>
 <main class="wrap">
   <div class="top">
-  <section class="hero">
-    <h1 class="name">Hi! I’m Seyoung:</h1>
-    <p class="tagline">I’m drawn to maps, lines on trees, and connecting edges.</p>
-    <p class="intro">My work brings together ML fundamentals, reliable database design, and <strong class="hl">intuitive data visualizations</strong> to build meaningful products and insights grounded in real data.</p>
-    <p class="intro">My aim is to bring <strong class="hl">tenderness</strong> and <strong class="hl">attention to detail</strong> to everything I create, balanced with thoughtful design that inspires lasting change.</p>
-    <p class="hint">Move through the grid, then click a labeled point to explore.</p>
-  </section>
-
   <section class="map" aria-label="Site map">
     <div class="stage">
       <canvas id="net" aria-hidden="true"></canvas>
       <div class="tip" id="tip" hidden></div>
       <div class="coords" id="coords" aria-hidden="true"></div>
+    </div>
+    <div class="hero">
+      <h1 class="name">Hi! I’m Seyoung:</h1>
+      <p class="tagline">I’m drawn to maps, lines on trees, and connecting edges.</p>
+      <p class="intro">My work brings together ML fundamentals, reliable database design, and <strong class="hl">intuitive data visualizations</strong> to build meaningful products and insights grounded in real data.</p>
     </div>
   </section>
   </div>
@@ -204,7 +199,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
     <article class="page" id="page-about">
       <h1 class="ptitle"><i style="background:var(--blue)"></i>About &amp; Contact</h1>
 
-      <p class="about-text">Currently pursuing an M.S. in Data Science at Columbia, previously in healthcare as a BI Analyst. When I’m not burning through tokens, I’m usually out and about at an art cafe, or with my puppy Junie!</p>
+      <p class="about-text">Currently pursuing an M.S. in Data Science at Columbia, previously in healthcare as a BI Analyst. My aim is to bring <strong class="hl">tenderness</strong> and <strong class="hl">attention to detail</strong> to everything I create, balanced with thoughtful design that inspires lasting change. When I’m not burning through tokens, I’m usually out and about at an art cafe, or with my puppy Junie!</p>
 
       <div class="contact" id="contact">
         <h2>Always looking to connect; please don’t hesitate to reach out!</h2>
@@ -759,13 +754,13 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
   // ---------- network: a warped grid ----------
   // Each section is an attractor that pulls the grid toward it; the pointer is one more attractor.
   const sections = [
-    {k:"--green",  x:.27, y:.40, s:.9, label:"Projects",        page:"projects"},
-    {k:"--orange", x:.74, y:.23, s:.85, label:"Resume",          page:"resume"},
-    {k:"--blue",   x:.66, y:.71, s:.85, label:"About & Contact", page:"about"},
+    {k:"--green",  x:.14, y:.28, mx:.16, my:.11, s:.9, label:"Projects",        page:"projects"},
+    {k:"--orange", x:.86, y:.20, mx:.80, my:.20, s:.85, label:"Resume",          page:"resume"},
+    {k:"--blue",   x:.83, y:.80, mx:.50, my:.88, s:.85, label:"About & Contact", page:"about"},
   ];
   sections.forEach(s => { s.hov=0; s.glow=0; });
   // where the big circles gather (x, y, spread, strength), in 0–1 units
-  const blobs = [[.13,.86,.20,1],[.34,.72,.12,.75],[.09,.20,.10,.7],[.52,.50,.09,.5],[.88,.48,.10,.45],[.46,.13,.08,.5],[.84,.90,.09,.55]];
+  const blobs = [[.13,.86,.20,1],[.34,.72,.12,.75],[.09,.20,.10,.7],[.50,.95,.09,.5],[.88,.48,.10,.45],[.46,.13,.08,.5],[.84,.90,.09,.55]];
 
   const cv = document.getElementById("net"), ctx = cv.getContext("2d"), tip = document.getElementById("tip"), coords = document.getElementById("coords");
   let W=0, H=0, M=1, sp=30, cols=0, rows=0, pts=[], colors={}, page="projects", hover=-1;
@@ -797,7 +792,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     const sc = ws>.86 ? .86/ws : 1;
     p.x = p.bx+wx*sc; p.y = p.by+wy*sc; p.w = ws;
   }
-  const secPos = s => [s.x*W, s.y*H];
+  const secPos = s => W<640 ? [s.mx*W, s.my*H] : [s.x*W, s.y*H];
 
   function draw(ts){
     const t = ts/1000, dt = Math.min(.05, t-lastT || .016); lastT=t;
