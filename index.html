@@ -859,16 +859,16 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       ctx.strokeStyle=hex2rgba(colors[k.col]||colors["--orange"],.45*al); ctx.beginPath(); ctx.arc(k.x,k.y,4+a*.28*M,0,6.283); ctx.stroke();
       if(a<.35){ ctx.fillStyle=hex2rgba(colors[k.col]||colors["--orange"],1-a/.35); ctx.beginPath(); ctx.arc(k.x,k.y,6*(1-a/.35)+2,0,6.283); ctx.fill(); } });
 
-    // solid white just behind the intro text, with a soft edge into the graph (labels stay on top)
+    // a white circle just behind the intro text, fading softly into the graph (labels stay on top)
     const cr=cv.getBoundingClientRect(); let L=1e9,T=1e9,Rr=-1e9,B=-1e9;
     for(const el of hero.children){
       let rs=[el.getBoundingClientRect()];
       if(el.tagName!=="IMG"){ const rg=document.createRange(); rg.selectNodeContents(el); rs=[...rg.getClientRects()]; }
       for(const r of rs){ if(!r.width) continue; L=Math.min(L,r.left); Rr=Math.max(Rr,r.right); T=Math.min(T,r.top); B=Math.max(B,r.bottom); } }
-    if(Rr>L){ const pad=14, fade=46, steps=12, x0=L-cr.left-pad, y0=T-cr.top-pad, w=Rr-L+pad*2, h=B-T+pad*2;
-      const rect=(e,a)=>{ ctx.fillStyle=`rgba(255,255,255,${a})`; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0-e,y0-e,w+2*e,h+2*e,24+e) : ctx.rect(x0-e,y0-e,w+2*e,h+2*e); ctx.fill(); };
-      for(let k=steps;k>=1;k--) rect(fade*k/steps, .2);
-      rect(0,1); }
+    if(Rr>L){ const cx=(L+Rr)/2-cr.left, cy=(T+B)/2-cr.top, r0=Math.hypot((Rr-L)/2,(B-T)/2)+8, r1=r0+(W<640?40:70);
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r1);
+      [[0,1],[r0/r1,1],[(r0+(r1-r0)*.3)/r1,.75],[(r0+(r1-r0)*.6)/r1,.38],[(r0+(r1-r0)*.85)/r1,.1],[1,0]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r1,0,6.283); ctx.fill(); }
 
     // 5. section attractors and labels
     const lA = prog(age,3.2,4.4);
