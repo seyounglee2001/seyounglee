@@ -41,7 +41,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
 
 /* ---------- top: intro + network ---------- */
-.top{padding-top:clamp(20px,4vh,48px);width:100vw;margin-left:calc(50% - 50vw)}
+.top{width:100vw;margin-left:calc(50% - 50vw)}
 .hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,84%);padding:0;text-align:center;text-wrap:balance;pointer-events:none;isolation:isolate;animation:heroIn 1.6s ease-out both}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(28px,2.8vw,38px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
@@ -50,7 +50,7 @@ a{color:inherit}
 .pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:inherit}
 
-.map{position:relative;height:clamp(560px,78vh,820px);border-block:1.5px solid #f8b9a2;background:#fff;overflow:hidden}
+.map{position:relative;height:100vh;height:100svh;min-height:560px;border-bottom:1.5px solid #c9c9c9;background:#fff;overflow:hidden}
 .stage{position:absolute;inset:0}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
 .map canvas.hot{cursor:pointer}
@@ -166,9 +166,6 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 .toast{position:fixed;border-radius:4px;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
-@media (max-width:720px){
-  .map{height:600px}
-}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -865,7 +862,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       let rs=[el.getBoundingClientRect()];
       if(el.tagName!=="IMG"){ const rg=document.createRange(); rg.selectNodeContents(el); rs=[...rg.getClientRects()]; }
       for(const r of rs){ if(!r.width) continue; L=Math.min(L,r.left); Rr=Math.max(Rr,r.right); T=Math.min(T,r.top); B=Math.max(B,r.bottom); } }
-    if(Rr>L){ const cx=(L+Rr)/2-cr.left, cy=(T+B)/2-cr.top, r0=Math.hypot((Rr-L)/2,(B-T)/2)+8, r1=r0+(W<640?40:70);
+    if(Rr>L){ const cx=(L+Rr)/2-cr.left, cy=(T+B)/2-cr.top, r0=Math.hypot((Rr-L)/2,(B-T)/2)*.86, r1=r0+(W<640?30:48);
       const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r1);
       [[0,1],[r0/r1,1],[(r0+(r1-r0)*.3)/r1,.75],[(r0+(r1-r0)*.6)/r1,.38],[(r0+(r1-r0)*.85)/r1,.1],[1,0]].forEach(([o,a])=>g.addColorStop(o,`rgba(255,255,255,${a})`));
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r1,0,6.283); ctx.fill(); }
