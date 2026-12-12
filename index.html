@@ -46,7 +46,7 @@ a{color:inherit}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(28px,2.8vw,38px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(20px,1.95vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.4;font-weight:500;letter-spacing:-.005em;color:#8b857e;max-width:44ch;margin:18px auto 0;padding:6px 10px;background:#fff;border-radius:14px;box-shadow:0 0 16px 14px #fff}
+.intro{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.4;font-weight:500;letter-spacing:-.005em;color:#8b857e;max-width:44ch;margin:18px auto 0;padding:6px 10px;background:#fce8b4;border-radius:14px;box-shadow:0 0 16px 14px #fce8b4}
 .pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:inherit}
 
@@ -870,7 +870,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       // yellow contour rings behind the intro: translucent layers that stack toward the middle
       // and thin out as they grow, so the outer edge melts into the graph
       const yA = reduce ? 1 : ease(prog(age,.2,2)), n = 11, P = 96;
-      const RX = (Rr-L)/2*1.75 + (W<640?56:180), RY = (B-T)/2*1.6 + (W<640?56:140);
+      const RX = (Rr-L)/2*1.65 + (W<640?50:150), RY = (B-T)/2*1.5 + (W<640?50:120);
       for(let k=0;k<n;k++){
         const u = k/(n-1), s = 1-.8*u;                      // u: 0 = largest ring, 1 = smallest
         const a = (.012 + .05*Math.pow(u,.8))*yA;          // faint at the edge, a little stronger inward
