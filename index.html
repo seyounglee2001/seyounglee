@@ -762,7 +762,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
   const blobs = [[.13,.86,.20,1],[.34,.72,.12,.75],[.09,.20,.10,.7],[.50,.95,.09,.5],[.88,.48,.10,.45],[.46,.13,.08,.5],[.84,.90,.09,.55]];
 
   const hero = document.querySelector(".hero"), cv = document.getElementById("net"), ctx = cv.getContext("2d"), tip = document.getElementById("tip"), coords = document.getElementById("coords");
-  let W=0, H=0, M=1, sp=30, cols=0, rows=0, pts=[], colors={}, page="projects", hover=-1;
+  let W=0, H=0, M=1, sp=30, cols=0, rows=0, pts=[], colors={}, page="projects", hover=-1, chosen=false;
   let t0=null, lastT=0;
   const mouse = {x:0, y:0, tx:0, ty:0, k:0, on:false};
 
@@ -811,7 +811,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     const sm = reduce ? 1 : 1-Math.pow(.001, dt);          // frame-rate independent smoothing
     mouse.x += (mouse.tx-mouse.x)*sm*.9; mouse.y += (mouse.ty-mouse.y)*sm*.9;
     mouse.k += ((mouse.on ? .8 : 0)-mouse.k)*sm*.5;
-    sections.forEach((s,i)=>{ s.hov += ((hover===i?1:0)-s.hov)*sm*.7; s.glow += ((hover===i?1:s.page===page ? .6 : 0)-s.glow)*sm*.5; });
+    sections.forEach((s,i)=>{ s.hov += ((hover===i?1:0)-s.hov)*sm*.7; s.glow += ((hover===i?1:chosen&&s.page===page ? .6 : 0)-s.glow)*sm*.5; });
 
     const form = reduce ? 1 : ease(prog(age, 1.6, 5.2));   // the grid slowly gathers toward the sections
     const A = sections.map((s,i)=>{ const [x,y]=secPos(s); const sg=.15*M*(1+.15*s.hov);
@@ -883,15 +883,16 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       ctx.strokeStyle=hex2rgba(colors[s.k],lA); ctx.lineWidth=2; ctx.beginPath();
       for(let k=0;k<4;k++){ const a=k*Math.PI/4+(reduce?0:t*.25); ctx.moveTo(x-Math.cos(a)*rr,y-Math.sin(a)*rr); ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); }
       ctx.stroke();
-      ctx.font = `${s.page===page?"italic ":""}400 ${fs}px ${css("--serif")}`; ctx.textBaseline="middle"; ctx.textAlign="left";
+      const on = chosen && s.page===page, col = colors[s.k];  // filled in its color; flips to white once clicked
+      ctx.font = `${on?"italic ":""}400 ${fs}px ${css("--serif")}`; ctx.textBaseline="middle"; ctx.textAlign="left";
       const tw=ctx.measureText(s.label).width, px=12, bh=fs*1.7, ly=y-bh/2-10; let lx=x+16+px; if(lx+tw+px+6>W) lx=x-16-px-tw;
       s.box=[lx-px, ly-bh/2, tw+px*2, bh];
       ctx.save(); ctx.shadowColor=`rgba(42,33,24,${.16*lA})`; ctx.shadowBlur=14; ctx.shadowOffsetY=4;
-      ctx.fillStyle=hex2rgba("#ffffff",lA); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(...s.box,5) : ctx.rect(...s.box); ctx.fill(); ctx.restore();
-      ctx.strokeStyle=hex2rgba(s.hov>.05||s.page===page?colors[s.k]:colors["--fg"],lA*(s.hov>.05||s.page===page?1:.35)); ctx.lineWidth=1.5;
+      ctx.fillStyle=hex2rgba(on?"#ffffff":col,lA); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(...s.box,5) : ctx.rect(...s.box); ctx.fill(); ctx.restore();
+      ctx.strokeStyle=hex2rgba(col,lA); ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(s.box[0]+.75,s.box[1]+.75,s.box[2]-1.5,s.box[3]-1.5,5) : ctx.rect(...s.box); ctx.stroke();
-      ctx.fillStyle=hex2rgba(colors["--fg"],lA); ctx.fillText(s.label, lx, ly+1);
-      if(s.glow>.02){ ctx.fillStyle=hex2rgba(colors[s.k],lA*Math.min(1,s.glow*1.5)); ctx.fillRect(lx, ly+fs*.55, tw, 2); } });
+      ctx.fillStyle=hex2rgba(on?col:"#ffffff",lA); ctx.fillText(s.label, lx, ly+1);
+      if(s.glow>.02){ ctx.fillStyle=hex2rgba(on?col:"#ffffff",lA*Math.min(1,s.glow*1.5)); ctx.fillRect(lx, ly+fs*.55, tw, 2); } });
 
     if(!reduce) requestAnimationFrame(draw);
   }
@@ -925,7 +926,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
     const scrollToContact = h==="contact";
     if(scrollToContact) h="about";
     if(!["about","resume","projects"].includes(h)) h="projects";
-    page=h;
+    page=h; chosen = !!location.hash;
     document.querySelectorAll(".page").forEach(p=>p.hidden = p.id!=="page-"+h);
     document.querySelectorAll(".tabs a").forEach(a=>{ if(a.dataset.page===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     if(scrollToContact) document.getElementById("contact").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
