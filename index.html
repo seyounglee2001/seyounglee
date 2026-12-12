@@ -7,7 +7,7 @@
 <title>Seyoung Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
 <style>
 /* White page, warm ink, orange/green/blue/pink accents. One serif (Newsreader) everywhere; monospace only inside code samples. */
 :root{
@@ -46,7 +46,7 @@ a{color:inherit}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(28px,2.8vw,38px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(20px,1.95vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:18px;line-height:1.22;font-weight:600;color:#8b857e;max-width:40ch;margin:16px auto 0}
+.intro{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.4;font-weight:500;letter-spacing:-.005em;color:#8b857e;max-width:44ch;margin:18px auto 0;padding:6px 10px;background:#fff;border-radius:14px;box-shadow:0 0 16px 14px #fff}
 .pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:inherit}
 
@@ -58,7 +58,7 @@ a{color:inherit}
 .coords{position:absolute;right:12px;top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;letter-spacing:.02em}
 
 
-@media (max-width:640px){.hero{width:86%}.hero .name{font-size:27px}.hero .tagline{font-size:19px}.intro{font-size:15.5px}.pfp{width:76px;height:76px}}
+@media (max-width:640px){.hero{width:86%}.hero .name{font-size:27px}.hero .tagline{font-size:19px}.intro{font-size:14.5px}.pfp{width:76px;height:76px}}
 
 /* ---------- section tabs ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -870,7 +870,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       // yellow contour rings behind the intro: translucent layers that stack toward the middle
       // and thin out as they grow, so the outer edge melts into the graph
       const yA = reduce ? 1 : ease(prog(age,.2,2)), n = 11, P = 96;
-      const RX = (Rr-L)/2*1.6 + (W<640?44:140), RY = (B-T)/2*1.45 + (W<640?44:110);
+      const RX = (Rr-L)/2*1.75 + (W<640?56:180), RY = (B-T)/2*1.6 + (W<640?56:140);
       for(let k=0;k<n;k++){
         const u = k/(n-1), s = 1-.8*u;                      // u: 0 = largest ring, 1 = smallest
         const a = (.012 + .05*Math.pow(u,.8))*yA;          // faint at the edge, a little stronger inward
