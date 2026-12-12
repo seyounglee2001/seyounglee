@@ -870,7 +870,7 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       // yellow contour rings behind the intro: translucent layers that stack toward the middle
       // and thin out as they grow, so the outer edge melts into the graph
       const yA = reduce ? 1 : ease(prog(age,.2,2)), n = 11, P = 96;
-      const RX = (Rr-L)/2*1.22 + (W<640?28:64), RY = (B-T)/2*1.12 + (W<640?24:52);
+      const RX = (Rr-L)/2*1.45 + (W<640?36:110), RY = (B-T)/2*1.3 + (W<640?30:80);
       for(let k=0;k<n;k++){
         const u = k/(n-1), s = 1-.8*u;                      // u: 0 = largest ring, 1 = smallest
         const a = (.012 + .05*Math.pow(u,.8))*yA;          // faint at the edge, a little stronger inward
@@ -880,7 +880,9 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
           const rr = 1 + wob*(.09*Math.sin(2*th+.6+ph) + .06*Math.sin(3*th+1.9-ph*.8) + .035*Math.sin(5*th+.3+ph*.5));
           const x = cx+ox+Math.cos(th)*rr*RX*s, y = cy+oy+Math.sin(th)*rr*RY*s;
           i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
-        ctx.closePath(); ctx.fill(); } }
+        ctx.closePath(); ctx.fill();
+        // a thin line on each ring's edge, like tree rings; fainter on the outer rings so the edge still fades
+        ctx.strokeStyle = `rgba(214,150,0,${(.1+.32*Math.pow(u,.7))*yA})`; ctx.lineWidth = 1; ctx.stroke(); } }
 
     // 5. section attractors and labels
     const lA = prog(age,3.2,4.4);
