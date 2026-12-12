@@ -46,7 +46,7 @@ a{color:inherit}
 @keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hero .name{font-size:clamp(28px,2.8vw,38px);line-height:1;font-weight:400;font-style:italic;letter-spacing:-.015em}
 .hero .tagline{font-style:italic;margin:10px 0 0;font-size:clamp(20px,1.95vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
-.intro{font-size:20px;line-height:1.4;max-width:40ch;margin:16px auto 0}
+.intro{font-size:20px;line-height:1.22;font-weight:600;max-width:40ch;margin:16px auto 0}
 .pfp{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px -8px rgba(42,33,24,.35),0 0 0 3px #fff}
 .intro strong{font-weight:inherit}
 
@@ -870,11 +870,11 @@ DUNKIN covers 5+ restaurant IDs  <span class="c">→ every one is labeled a chai
       // yellow contour rings behind the intro: translucent layers that stack toward the middle
       // and thin out as they grow, so the outer edge melts into the graph
       const yA = reduce ? 1 : ease(prog(age,.2,2)), n = 11, P = 96;
-      const RX = (Rr-L)/2*1.45 + (W<640?36:110), RY = (B-T)/2*1.3 + (W<640?30:80);
+      const RX = (Rr-L)/2*1.6 + (W<640?44:140), RY = (B-T)/2*1.45 + (W<640?44:110);
       for(let k=0;k<n;k++){
         const u = k/(n-1), s = 1-.8*u;                      // u: 0 = largest ring, 1 = smallest
         const a = (.012 + .05*Math.pow(u,.8))*yA;          // faint at the edge, a little stronger inward
-        const ox = -.08*RX*u, oy = -.06*RY*u, wob = .55+.45*(1-u), ph = reduce ? 0 : t*.12;
+        const ox = -.04*RX*u, oy = -.02*RY*u, wob = .55+.45*(1-u), ph = reduce ? 0 : t*.12;
         ctx.fillStyle = `rgba(245,189,20,${a})`; ctx.beginPath();
         for(let i=0;i<=P;i++){ const th=i/P*6.2832;
           const rr = 1 + wob*(.09*Math.sin(2*th+.6+ph) + .06*Math.sin(3*th+1.9-ph*.8) + .035*Math.sin(5*th+.3+ph*.5));
